@@ -138,10 +138,6 @@
         {
           "name": "TypeScript",
           "context": "Type-safe front-end web engineering"
-        },
-        {
-          "name": "TODO: Next Goal",
-          "context": "TODO: Add your target technology for 2nd semester"
         }
       ]
     }
