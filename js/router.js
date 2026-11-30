@@ -6,7 +6,7 @@
  * - Hash in URL is kept in sync for bookmarking
  */
 (function() {
-  const ROUTES = ['home', 'about', 'projects', 'skills', 'journey', 'contact'];
+  const ROUTES = ['home', 'about', 'projects', 'open-source', 'skills', 'journey', 'contact'];
 
   const ROUTE_META = {
     home: {
@@ -22,6 +22,11 @@
     projects: {
       title: 'Projects — Sarvesh Chavan',
       description: 'Front-end web applications and interfaces by Sarvesh Chavan, including AMENDMENT (Hacktoberfest Winner at NST) and Zip Up Nation.',
+      scene: 'circuit'
+    },
+    'open-source': {
+      title: 'Open Source Contributions — Sarvesh Chavan',
+      description: 'Open source pull requests and contributions by Sarvesh Chavan to the Hands-On ML 3 (S-AI-Projects/handson-ml3) project.',
       scene: 'circuit'
     },
     skills: {

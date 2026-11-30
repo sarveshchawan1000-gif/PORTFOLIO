@@ -93,7 +93,7 @@
 
   function getSceneForRoute(route) {
     if (['about', 'journey'].includes(route)) return 'webSplit';
-    if (['projects', 'skills'].includes(route)) return 'circuit';
+    if (['projects', 'open-source', 'skills'].includes(route)) return 'circuit';
     return 'nightcity';
   }
 

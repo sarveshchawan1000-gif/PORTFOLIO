@@ -1608,3 +1608,72 @@ main#content {
     animation: none;
   }
 }
+
+/* --- Open Source Contributions Grid & Cards --- */
+.contributions-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+@media (min-width: 840px) {
+  .contributions-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.contribution-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.15rem;
+  text-decoration: none;
+  color: inherit;
+  min-width: 0;
+}
+
+.contribution-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.contribution-repo {
+  font-size: 0.78rem;
+  color: var(--color-blue);
+  letter-spacing: 0.02em;
+  overflow-wrap: anywhere;
+}
+
+.contribution-status {
+  padding: 0.15rem 0.55rem;
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  background: rgba(52, 211, 153, 0.08);
+  border-radius: 2px;
+  color: #34d399;
+}
+
+.contribution-title {
+  font-size: 1.05rem;
+  line-height: 1.45;
+  margin: 0;
+  color: var(--color-ink);
+  overflow-wrap: anywhere;
+}
+
+.contribution-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border-line-subtle);
+}
+
+.contribution-number {
+  font-size: 0.78rem;
+  color: var(--color-muted);
+}
