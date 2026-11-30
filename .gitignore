@@ -1,0 +1,25 @@
+# ── OS & Editor ─────────────────────────────────────
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/settings.json
+.idea/
+
+# ── Admin Credentials (NEVER commit this) ───────────
+admin.config.js
+
+# ── Environment / Secrets ────────────────────────────
+.env
+.env.local
+.env.*.local
+
+# ── Logs & Temp ──────────────────────────────────────
+*.log
+npm-debug.log*
+yarn-debug.log*
+
+# ── Node (if ever added) ─────────────────────────────
+node_modules/
+dist/
+.cache/

@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Admin — Sarvesh Portfolio</title>
+  <!-- Password loaded from local admin.config.js (gitignored — never pushed) -->
+  <script src="./admin.config.js" onerror="window._configMissing=true"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
 
@@ -693,12 +695,17 @@
 ══════════════════════════════════════════════════ */
 
 const STORAGE_KEY = 'portfolio_content_v2026';
-const ADMIN_PASS  = 'sarvesh@admin';   // ← change this password
+// Password comes from admin.config.js (gitignored). Falls back to blocking access if missing.
+const ADMIN_PASS  = (typeof window.ADMIN_PASS !== 'undefined') ? window.ADMIN_PASS : null;
 
 let content = {};  // live working copy
 
 // ── Gate ─────────────────────────────────────────
 function checkGate() {
+  if (window._configMissing || ADMIN_PASS === null) {
+    document.getElementById('gate-error').textContent = 'admin.config.js not found. Run the site locally with the config file present.';
+    return;
+  }
   const val = document.getElementById('gate-pass').value.trim();
   if (val === ADMIN_PASS) {
     document.getElementById('gate').style.display = 'none';
