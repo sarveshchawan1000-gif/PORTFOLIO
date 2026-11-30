@@ -14,8 +14,8 @@
   },
   "about": {
     "heading": "About Sarvesh Chavan",
-    "lead": "I am Sarvesh Chavan, a 1st-year B.Tech CSE (AI/ML) student with a strong focus on front-end development.",
-    "body": "I enjoy crafting clean, responsive, and accessible web interfaces from first principles. I focus on semantic HTML, modern CSS, and vanilla JavaScript without unnecessary complexity. Outside of coding, I enjoy playing ground sports, building in Minecraft, and watching anime.",
+    "lead": "I am Sarvesh Chavan, a 1st-year B.Tech CSE (AI/ML) student at NST-ADYPU with a strong focus on front-end development.",
+    "body": "I enjoy crafting clean, responsive, and accessible web interfaces from first principles, focusing on semantic HTML, modern CSS, and vanilla JavaScript. I am aiming for front-end and AI/ML software engineering internships where I can build production interfaces and reliable ML tooling. Outside of coding, I enjoy playing ground sports, swimming, building in Minecraft, and watching anime.",
     "interests": [
       "Frontend development",
       "Ground sports",
@@ -44,7 +44,8 @@
       "status": "Hacktoberfest Winner",
       "summary": "An interactive board game interface where players propose and vote on dynamic rule changes mid-match.",
       "problem": "Displaying constantly evolving game rules and active match states clearly to players without confusing layout shifts or visual clutter.",
-      "whatIDid": "Designed and implemented the complete front-end user interface, responsive component layouts, and typography. Won the Hacktoberfest event organized at NST.",
+      "architecture": "Modular client-side state and DOM rendering with responsive CSS Grid/Flexbox panels for live rule proposals and voting.",
+      "whatIDid": "Designed and implemented the complete front-end user interface, responsive component layouts, and typography. Won the Hacktoberfest event organized at NST-ADYPU.",
       "stack": [
         "HTML5",
         "CSS3",
@@ -57,7 +58,8 @@
       "title": "Zip Up Nation",
       "status": "In Progress",
       "summary": "E-commerce & community web platform currently in active development.",
-      "problem": "TODO: Define the primary problem and user experience challenge being solved by Zip Up Nation.",
+      "problem": "Creating a fast, mobile-first storefront and community layout that keeps product discovery clean across screen sizes.",
+      "architecture": "Static multi-section front-end architecture using semantic HTML5, custom CSS layout tokens, and vanilla JavaScript interactions deployed on Vercel.",
       "whatIDid": "Designing the front-end user experience, typography, and responsive interface components.",
       "stack": [
         "HTML5",
@@ -70,13 +72,14 @@
       "id": "uniquest-01",
       "title": "UNIQUEST-01",
       "status": "In-Progress",
-      "summary": "so we make this project for our \"CONSTRUCT-2.0\" .students needs multiple sources to practice multiple things, which can lead in multiple inconvenience. So our team solved that issue and make a website/web-app providing all the materials and resources in one place .",
-      "problem": "Students needs multiple sources to practice multiple things, which can lead in multiple inconvenience.",
-      "whatIDid": "I did the entire frontend of this project as well as i also did the research for making this project work ,",
+      "summary": "Built for CONSTRUCT-2.0 to unify scattered student practice materials and resources into a single web application.",
+      "problem": "Students need multiple scattered sources to practice different topics, creating friction and wasted time.",
+      "architecture": "Single-page front-end web application organizing curated study resources by subject with client-side navigation, deployed on Vercel.",
+      "whatIDid": "Built the entire front-end interface and conducted resource research to structure the platform.",
       "stack": [
-        "html5",
-        "css",
-        "javascript"
+        "HTML5",
+        "CSS3",
+        "JavaScript"
       ],
       "link": "https://uniquest-01.vercel.app/"
     },
@@ -86,6 +89,7 @@
       "status": "GitHub Repo",
       "summary": "Web application deployed at perplexity-explorer-iota.vercel.app with source code hosted on GitHub.",
       "problem": "Providing an interactive front-end interface for exploring Perplexity-style search and query workflows.",
+      "architecture": "Lightweight HTML/CSS/JS client interface structured for fast query exploration and deployed via Vercel.",
       "whatIDid": "Built and deployed the front-end web interface and published the repository on GitHub.",
       "stack": [
         "HTML"
@@ -98,6 +102,7 @@
       "status": "GitHub Repo",
       "summary": "Expiry guard project hosted on GitHub.",
       "problem": "Helping users track and guard against upcoming expirations.",
+      "architecture": "Repository structured around expiry-tracking logic and clean state handling.",
       "whatIDid": "Created and published the NEXORA repository on GitHub.",
       "stack": [
         "GitHub"
@@ -110,6 +115,7 @@
       "status": "GitHub Repo",
       "summary": "TypeScript web playground deployed at groq-playground-one.vercel.app with source code on GitHub.",
       "problem": "Creating a fast interactive playground interface for experimenting with Groq models and prompts.",
+      "architecture": "TypeScript web application with modular prompt/response components deployed to Vercel.",
       "whatIDid": "Built the TypeScript application, deployed it to Vercel, and published the repository on GitHub.",
       "stack": [
         "TypeScript"
@@ -122,6 +128,7 @@
       "status": "GitHub Repo",
       "summary": "Interactive learning tool for exploring tokenization and 3D token/sentence vector spaces (deployed at token-space.vercel.app).",
       "problem": "Making tokenization and 3D token/sentence vector spaces intuitive to explore visually.",
+      "architecture": "Interactive browser-based visualization in HTML/JS mapping tokens and sentences into a 3D vector space, deployed on Vercel.",
       "whatIDid": "Built the interactive HTML-based learning tool, deployed it to Vercel, and published the repository on GitHub.",
       "stack": [
         "HTML"
@@ -134,20 +141,57 @@
       "category": "Languages",
       "items": [
         {
-          "name": "HTML",
-          "context": "Semantic structure, WCAG accessibility, landmarks"
+          "name": "Python",
+          "context": "Schema validation, deterministic ML pipelines, and pytest suites",
+          "link": "https://github.com/S-AI-Projects/handson-ml3/pull/70",
+          "linkLabel": "handson-ml3 PR #70"
         },
         {
-          "name": "CSS",
-          "context": "Flexbox, Grid, custom properties, responsive math"
+          "name": "HTML5",
+          "context": "Semantic structure, WCAG accessibility, interactive learning tools",
+          "link": "https://github.com/sarveshchawan1000-gif/token-space",
+          "linkLabel": "token-space Repo"
+        },
+        {
+          "name": "CSS3",
+          "context": "Flexbox, Grid, custom properties, responsive layouts",
+          "link": "https://github.com/sarveshchawan1000-gif/perplexity-explorer",
+          "linkLabel": "perplexity-explorer Repo"
         },
         {
           "name": "JavaScript",
-          "context": "Vanilla ES6+, DOM APIs, clean client-side logic"
+          "context": "Vanilla ES6+, DOM APIs, client-side state & Canvas 2D",
+          "link": "https://github.com/sarveshchawan1000-gif/PORTFOLIO",
+          "linkLabel": "Portfolio Repo"
         },
         {
-          "name": "TODO: Add Language",
-          "context": "Python, Typescript"
+          "name": "TypeScript",
+          "context": "Type-safe interactive web applications",
+          "link": "https://github.com/sarveshchawan1000-gif/groq-playground",
+          "linkLabel": "groq-playground Repo"
+        }
+      ]
+    },
+    {
+      "category": "ML Engineering & Testing",
+      "items": [
+        {
+          "name": "Data Validation & Contamination Gates",
+          "context": "Explicit float32 preprocessing & train-only fit guards",
+          "link": "https://github.com/S-AI-Projects/handson-ml3/pull/70",
+          "linkLabel": "handson-ml3 PR #70"
+        },
+        {
+          "name": "Reproducible Pipelines & Configs",
+          "context": "Deterministic splits, JSON configs, and saved-pipeline interfaces",
+          "link": "https://github.com/S-AI-Projects/handson-ml3/pull/67",
+          "linkLabel": "handson-ml3 PR #67"
+        },
+        {
+          "name": "Evaluation Metrics & Baselines",
+          "context": "Precision/recall/MAE verification & CPU smoke tests",
+          "link": "https://github.com/S-AI-Projects/handson-ml3/pull/63",
+          "linkLabel": "handson-ml3 PR #63"
         }
       ]
     },
@@ -156,19 +200,21 @@
       "items": [
         {
           "name": "Responsive Layout",
-          "context": "Mobile-first, fluid scales, media queries"
+          "context": "Mobile-first grids, fluid scales, media queries",
+          "link": "https://github.com/sarveshchawan1000-gif/perplexity-explorer",
+          "linkLabel": "perplexity-explorer Repo"
         },
         {
-          "name": "Canvas 2D",
-          "context": "Interactive canvas graphics & animation loops"
+          "name": "Canvas 2D & 3D Visualization",
+          "context": "Interactive canvas loops and 3D vector space tools",
+          "link": "https://github.com/sarveshchawan1000-gif/token-space",
+          "linkLabel": "token-space Repo"
         },
         {
           "name": "Accessibility",
-          "context": "Screen-reader flow, keyboard navigation, contrast"
-        },
-        {
-          "name": "UI Engineering",
-          "context": "3D card tilt, clean typography, state management"
+          "context": "Screen-reader landmarks, keyboard navigation, contrast",
+          "link": "https://github.com/sarveshchawan1000-gif/PORTFOLIO",
+          "linkLabel": "Portfolio Repo"
         }
       ]
     },
@@ -177,29 +223,21 @@
       "items": [
         {
           "name": "Git & GitHub",
-          "context": "Version control, commits, open-source workflow"
+          "context": "Pull requests, code reviews, open-source collaboration",
+          "link": "https://github.com/S-AI-Projects/handson-ml3/pulls?q=is%3Apr+state%3Aopen+author%3Asarveshchawan1000-gif",
+          "linkLabel": "10 Open Source PRs"
         },
         {
-          "name": "VS Code",
-          "context": "Development environment, linting, debugging"
+          "name": "Automated Testing (pytest)",
+          "context": "Fixtures, schema checks, and regression verification",
+          "link": "https://github.com/S-AI-Projects/handson-ml3/pull/61",
+          "linkLabel": "handson-ml3 PR #61"
         },
         {
-          "name": "Browser DevTools",
-          "context": "DOM inspection, performance profiling, responsive preview"
-        }
-      ]
-    },
-    {
-      "category": "Learning Next",
-      "badge": "Frontier",
-      "items": [
-        {
-          "name": "React / Modern UI",
-          "context": "Component architectures and stateful frontends"
-        },
-        {
-          "name": "TypeScript",
-          "context": "Type-safe front-end web engineering"
+          "name": "Vercel & Static Deployment",
+          "context": "Production web hosting and preview deployments",
+          "link": "https://github.com/sarveshchawan1000-gif/groq-playground",
+          "linkLabel": "groq-playground Repo"
         }
       ]
     }

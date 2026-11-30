@@ -214,12 +214,14 @@
 
             <h1 id="about-heading" class="thread-heading">About Sarvesh Chavan</h1>
             <p id="about-lead-text" class="bio-lead">
-              I am Sarvesh Chavan, a 1st-year B.Tech CSE (AI/ML) student with a strong focus on front-end development.
+              I am Sarvesh Chavan, a 1st-year B.Tech CSE (AI/ML) student at NST-ADYPU with a strong focus on front-end
+              development.
             </p>
             <p id="about-body-text" class="bio-body">
-              I enjoy crafting clean, responsive, and accessible web interfaces from first principles. I focus on
-              semantic HTML, modern CSS, and vanilla JavaScript without unnecessary complexity. Outside of coding, I
-              enjoy playing ground sports, building in Minecraft, and watching anime.
+              I enjoy crafting clean, responsive, and accessible web interfaces from first principles, focusing on
+              semantic HTML, modern CSS, and vanilla JavaScript. I am aiming for front-end and AI/ML software
+              engineering internships where I can build production interfaces and reliable ML tooling. Outside of coding,
+              I enjoy playing ground sports, swimming, building in Minecraft, and watching anime.
             </p>
 
             <h2 class="label-heading">Interests &amp; Activities</h2>
@@ -304,12 +306,23 @@
             <div class="web-corner bottom-left"></div>
             <div class="contribution-meta">
               <span class="contribution-repo text-mono">S-AI-Projects/handson-ml3</span>
-              <span class="status-indicator contribution-status">
-                <span class="status-dot" aria-hidden="true"></span>
-                <span>Open</span>
+              <span class="contribution-meta-right">
+                <span class="contribution-task-id">R33-T060</span>
+                <span class="status-indicator contribution-status">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  <span>Open</span>
+                </span>
               </span>
             </div>
             <h2 class="contribution-title thread-heading">R33-T060: explicit float32 preprocessing with contamination gate</h2>
+            <div class="contribution-details">
+              <p class="contribution-detail-row">
+                <strong>Modifications:</strong> Added <code>preprocess.py</code>, <code>fixture.py</code>, <code>check.py</code>, and <code>test_preprocess.py</code> in <code>course-labs/r33-t060/</code> to scale 4&times;4 uint8 inputs to float32 <code>(4, 4, 1)</code> in <code>[0, 1]</code>.
+              </p>
+              <p class="contribution-detail-row">
+                <strong>Rationale:</strong> Rejects invalid pixel types/dimensions and enforces train-only fitting to prevent validation/test data leakage.
+              </p>
+            </div>
             <div class="contribution-footer">
               <span class="contribution-number text-mono">PR #70</span>
               <span class="tile-arrow" aria-hidden="true">View PR &#x2197;</span>
@@ -323,12 +336,23 @@
             <div class="web-corner bottom-left"></div>
             <div class="contribution-meta">
               <span class="contribution-repo text-mono">S-AI-Projects/handson-ml3</span>
-              <span class="status-indicator contribution-status">
-                <span class="status-dot" aria-hidden="true"></span>
-                <span>Open</span>
+              <span class="contribution-meta-right">
+                <span class="contribution-task-id">R33-T059</span>
+                <span class="status-indicator contribution-status">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  <span>Open</span>
+                </span>
               </span>
             </div>
             <h2 class="contribution-title thread-heading">SARVESH DEEPAK CHAVAN &mdash; R33-T059: Test an input perturbation: 13 loading and preprocessing data / Compressed TFRecord Files [13_loading_and_preprocessing_data.ipynb]</h2>
+            <div class="contribution-details">
+              <p class="contribution-detail-row">
+                <strong>Modifications:</strong> Added standard-library CPU smoke lab, deterministic shuffle fixture (seed 59), and verification tests for gzip-compressed TFRecord records.
+              </p>
+              <p class="contribution-detail-row">
+                <strong>Rationale:</strong> Proves record order perturbation does not alter documented results once records are aligned by <code>record_id</code>.
+              </p>
+            </div>
             <div class="contribution-footer">
               <span class="contribution-number text-mono">PR #69</span>
               <span class="tile-arrow" aria-hidden="true">View PR &#x2197;</span>
@@ -342,12 +366,23 @@
             <div class="web-corner bottom-left"></div>
             <div class="contribution-meta">
               <span class="contribution-repo text-mono">S-AI-Projects/handson-ml3</span>
-              <span class="status-indicator contribution-status">
-                <span class="status-dot" aria-hidden="true"></span>
-                <span>Open</span>
+              <span class="contribution-meta-right">
+                <span class="contribution-task-id">R33-T058</span>
+                <span class="status-indicator contribution-status">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  <span>Open</span>
+                </span>
               </span>
             </div>
             <h2 class="contribution-title thread-heading">R33-T058: Explain an error case (01 the machine learning landscape / Generating the data and figures)</h2>
+            <div class="contribution-details">
+              <p class="contribution-detail-row">
+                <strong>Modifications:</strong> Added <code>report.py</code>, <code>fixture.py</code>, <code>test_report.py</code>, and expected output report in <code>course-labs/r33-t058/</code> for a least-squares regression fixture.
+              </p>
+              <p class="contribution-detail-row">
+                <strong>Rationale:</strong> Surfaces per-record expected vs. predicted values, error, and reason categories so mispredictions (e.g. <code>r6</code>) are inspectable.
+              </p>
+            </div>
             <div class="contribution-footer">
               <span class="contribution-number text-mono">PR #68</span>
               <span class="tile-arrow" aria-hidden="true">View PR &#x2197;</span>
@@ -361,12 +396,23 @@
             <div class="web-corner bottom-left"></div>
             <div class="contribution-meta">
               <span class="contribution-repo text-mono">S-AI-Projects/handson-ml3</span>
-              <span class="status-indicator contribution-status">
-                <span class="status-dot" aria-hidden="true"></span>
-                <span>Open</span>
+              <span class="contribution-meta-right">
+                <span class="contribution-task-id">R33-T057</span>
+                <span class="status-indicator contribution-status">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  <span>Open</span>
+                </span>
               </span>
             </div>
             <h2 class="contribution-title thread-heading">R33-T057: Record reproducible configuration (13 loading and preprocessing data / Using the Dataset with Keras)</h2>
+            <div class="contribution-details">
+              <p class="contribution-detail-row">
+                <strong>Modifications:</strong> Added <code>config.py</code>, <code>fixture.py</code>, <code>test_config.py</code>, and <code>work/R33-T057/config.json</code> recording seed, schema version, input shape, feature ordering, and split IDs.
+              </p>
+              <p class="contribution-detail-row">
+                <strong>Rationale:</strong> Enables deterministic train/val/test reconstruction and identical reloaded predictions within <code>1e-9</code> tolerance.
+              </p>
+            </div>
             <div class="contribution-footer">
               <span class="contribution-number text-mono">PR #67</span>
               <span class="tile-arrow" aria-hidden="true">View PR &#x2197;</span>
@@ -380,12 +426,23 @@
             <div class="web-corner bottom-left"></div>
             <div class="contribution-meta">
               <span class="contribution-repo text-mono">S-AI-Projects/handson-ml3</span>
-              <span class="status-indicator contribution-status">
-                <span class="status-dot" aria-hidden="true"></span>
-                <span>Open</span>
+              <span class="contribution-meta-right">
+                <span class="contribution-task-id">R33-T056</span>
+                <span class="status-indicator contribution-status">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  <span>Open</span>
+                </span>
               </span>
             </div>
             <h2 class="contribution-title thread-heading">R33-T056: Define a saved-pipeline interface (17 autoencoders gans and diffusion models / Variational Autoencoder)</h2>
+            <div class="contribution-details">
+              <p class="contribution-detail-row">
+                <strong>Modifications:</strong> Added <code>pipeline.py</code>, <code>fixture.py</code>, and <code>test_pipeline.py</code> in <code>course-labs/r33-t056/</code> with JSON serialization via <code>schema_version</code>, <code>model_type</code>, <code>config</code>, and <code>params</code>.
+              </p>
+              <p class="contribution-detail-row">
+                <strong>Rationale:</strong> Guarantees reloaded models validate input shapes and reproduce identical predictions (<code>0.0</code> max score diff).
+              </p>
+            </div>
             <div class="contribution-footer">
               <span class="contribution-number text-mono">PR #66</span>
               <span class="tile-arrow" aria-hidden="true">View PR &#x2197;</span>
@@ -399,12 +456,23 @@
             <div class="web-corner bottom-left"></div>
             <div class="contribution-meta">
               <span class="contribution-repo text-mono">S-AI-Projects/handson-ml3</span>
-              <span class="status-indicator contribution-status">
-                <span class="status-dot" aria-hidden="true"></span>
-                <span>Open</span>
+              <span class="contribution-meta-right">
+                <span class="contribution-task-id">R33-T055</span>
+                <span class="status-indicator contribution-status">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  <span>Open</span>
+                </span>
               </span>
             </div>
             <h2 class="contribution-title thread-heading">R33-T055: Compare a minimal baseline (05 support vector machines / Nonlinear SVM Classification)</h2>
+            <div class="contribution-details">
+              <p class="contribution-detail-row">
+                <strong>Modifications:</strong> Added <code>baseline.py</code>, <code>fixture.py</code>, <code>test_baseline.py</code>, and expected output report implementing a majority-class baseline fitted on training labels only.
+              </p>
+              <p class="contribution-detail-row">
+                <strong>Rationale:</strong> Establishes a deterministic <code>0.5</code> held-out accuracy reference before training a nonlinear SVM.
+              </p>
+            </div>
             <div class="contribution-footer">
               <span class="contribution-number text-mono">PR #65</span>
               <span class="tile-arrow" aria-hidden="true">View PR &#x2197;</span>
@@ -418,12 +486,23 @@
             <div class="web-corner bottom-left"></div>
             <div class="contribution-meta">
               <span class="contribution-repo text-mono">S-AI-Projects/handson-ml3</span>
-              <span class="status-indicator contribution-status">
-                <span class="status-dot" aria-hidden="true"></span>
-                <span>Open</span>
+              <span class="contribution-meta-right">
+                <span class="contribution-task-id">R33-T054</span>
+                <span class="status-indicator contribution-status">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  <span>Open</span>
+                </span>
               </span>
             </div>
             <h2 class="contribution-title thread-heading">R33-T054: Add a bounded CPU smoke run (12 custom models and training with tensorflow / Scalars)</h2>
+            <div class="contribution-details">
+              <p class="contribution-detail-row">
+                <strong>Modifications:</strong> Added <code>smoke.py</code>, <code>fixture.py</code>, and <code>test_smoke.py</code> running a pure-Python logistic baseline for 20 update steps on 6 synthetic samples with a fixed seed.
+              </p>
+              <p class="contribution-detail-row">
+                <strong>Rationale:</strong> Verifies finite loss at every step and bounded CPU execution without heavy framework overhead.
+              </p>
+            </div>
             <div class="contribution-footer">
               <span class="contribution-number text-mono">PR #64</span>
               <span class="tile-arrow" aria-hidden="true">View PR &#x2197;</span>
@@ -437,12 +516,23 @@
             <div class="web-corner bottom-left"></div>
             <div class="contribution-meta">
               <span class="contribution-repo text-mono">S-AI-Projects/handson-ml3</span>
-              <span class="status-indicator contribution-status">
-                <span class="status-dot" aria-hidden="true"></span>
-                <span>Open</span>
+              <span class="contribution-meta-right">
+                <span class="contribution-task-id">R33-T053</span>
+                <span class="status-indicator contribution-status">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  <span>Open</span>
+                </span>
               </span>
             </div>
             <h2 class="contribution-title thread-heading">R33-T053: Verify evaluation metric (11 training deep neural networks / Leaky ReLU)</h2>
+            <div class="contribution-details">
+              <p class="contribution-detail-row">
+                <strong>Modifications:</strong> Added <code>metrics.py</code>, <code>fixture.py</code>, <code>test_metrics.py</code>, and expected output checks for precision, recall, and MAE.
+              </p>
+              <p class="contribution-detail-row">
+                <strong>Rationale:</strong> Validates averaging and zero-denominator edge cases so metric reporting stays reliable during model evaluation.
+              </p>
+            </div>
             <div class="contribution-footer">
               <span class="contribution-number text-mono">PR #63</span>
               <span class="tile-arrow" aria-hidden="true">View PR &#x2197;</span>
@@ -456,12 +546,23 @@
             <div class="web-corner bottom-left"></div>
             <div class="contribution-meta">
               <span class="contribution-repo text-mono">S-AI-Projects/handson-ml3</span>
-              <span class="status-indicator contribution-status">
-                <span class="status-dot" aria-hidden="true"></span>
-                <span>Open</span>
+              <span class="contribution-meta-right">
+                <span class="contribution-task-id">R33-T052</span>
+                <span class="status-indicator contribution-status">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  <span>Open</span>
+                </span>
               </span>
             </div>
             <h2 class="contribution-title thread-heading">R33-T052: add deterministic split manifest, fixture, tests and checks</h2>
+            <div class="contribution-details">
+              <p class="contribution-detail-row">
+                <strong>Modifications:</strong> Added <code>manifest.py</code>, <code>assign.py</code>, <code>fixture.py</code>, and <code>check.py</code> in <code>course-labs/r33-t052/</code> for deterministic K-Means cluster assignments.
+              </p>
+              <p class="contribution-detail-row">
+                <strong>Rationale:</strong> Locks centroids and point assignments so repeated runs produce identical splits across machines.
+              </p>
+            </div>
             <div class="contribution-footer">
               <span class="contribution-number text-mono">PR #62</span>
               <span class="tile-arrow" aria-hidden="true">View PR &#x2197;</span>
@@ -475,12 +576,23 @@
             <div class="web-corner bottom-left"></div>
             <div class="contribution-meta">
               <span class="contribution-repo text-mono">S-AI-Projects/handson-ml3</span>
-              <span class="status-indicator contribution-status">
-                <span class="status-dot" aria-hidden="true"></span>
-                <span>Open</span>
+              <span class="contribution-meta-right">
+                <span class="contribution-task-id">R33-T051</span>
+                <span class="status-indicator contribution-status">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  <span>Open</span>
+                </span>
               </span>
             </div>
             <h2 class="contribution-title thread-heading">R33-T051: add schema validator, fixture, tests and checks</h2>
+            <div class="contribution-details">
+              <p class="contribution-detail-row">
+                <strong>Modifications:</strong> Added <code>validator.py</code>, <code>fixture.py</code>, <code>test_validator.py</code>, and <code>check.py</code> validating <code>record_id</code>, <code>text</code>, and <code>label</code> fields.
+              </p>
+              <p class="contribution-detail-row">
+                <strong>Rationale:</strong> Reports exact record ID, field, and failure reason instead of silently dropping malformed NLP dataset records.
+              </p>
+            </div>
             <div class="contribution-footer">
               <span class="contribution-number text-mono">PR #61</span>
               <span class="tile-arrow" aria-hidden="true">View PR &#x2197;</span>
@@ -553,6 +665,8 @@
                   Won the Hacktoberfest event organized at NST-ADYPU by designing and building the front-end interface
                   for the <strong>AMENDMENT</strong> project.
                 </p>
+                <a href="https://github.com/sarveshchawan1000-gif" target="_blank" rel="noopener noreferrer"
+                  class="achievement-verify-link">Verify on GitHub &#x2197;</a>
               </li>
               <li class="achievement-item">
                 <div class="achievement-head">

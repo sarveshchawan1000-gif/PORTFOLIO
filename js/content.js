@@ -51,9 +51,18 @@
     if (saved) {
       try {
         activeContent = JSON.parse(saved);
-        // Merge any newly published projects from content.json that aren't in saved localStorage yet
+        // Merge any newly published projects from content.json and clear stale TODOs
         if (defaultContent && Array.isArray(defaultContent.projects)) {
           if (!Array.isArray(activeContent.projects)) activeContent.projects = [];
+          const defaultById = new Map(defaultContent.projects.map(p => [(p.id || p.title || '').toLowerCase(), p]));
+          activeContent.projects = activeContent.projects.map(proj => {
+            const def = defaultById.get((proj.id || proj.title || '').toLowerCase());
+            if (!def) return proj;
+            const merged = Object.assign({}, proj);
+            if (!merged.problem || String(merged.problem).includes('TODO:')) merged.problem = def.problem;
+            if (!merged.architecture && def.architecture) merged.architecture = def.architecture;
+            return merged;
+          });
           const existingIds = new Set(activeContent.projects.map(p => (p.id || p.title || '').toLowerCase()));
           defaultContent.projects.forEach(proj => {
             const key = (proj.id || proj.title || '').toLowerCase();
@@ -61,6 +70,19 @@
               activeContent.projects.push(proj);
             }
           });
+        }
+        // Upgrade skills if saved localStorage has TODOs or lacks proof links
+        if (defaultContent && Array.isArray(defaultContent.skills)) {
+          const hasTodoOrUnlinked = !Array.isArray(activeContent.skills) || activeContent.skills.some(cat =>
+            (cat.items || []).some(it => String(it.name || '').includes('TODO:') || !it.link)
+          );
+          if (hasTodoOrUnlinked) {
+            activeContent.skills = JSON.parse(JSON.stringify(defaultContent.skills));
+          }
+        }
+        // Upgrade about if saved localStorage lacks career aspirations
+        if (defaultContent && defaultContent.about && activeContent.about && !String(activeContent.about.body || '').includes('internship')) {
+          activeContent.about = JSON.parse(JSON.stringify(defaultContent.about));
         }
       } catch (e) {
         console.error('Failed to parse localStorage content, resetting to default:', e);
@@ -240,6 +262,12 @@
               <h4 class="label-heading">Problem</h4>
               <p class="detail-body">${escapeHTML(project.problem || '')}</p>
             </div>
+            ${project.architecture ? `
+            <div class="detail-block">
+              <h4 class="label-heading">Solution Architecture</h4>
+              <p class="detail-body">${escapeHTML(project.architecture)}</p>
+            </div>
+            ` : ''}
             <div class="detail-block">
               <h4 class="label-heading">What I Did</h4>
               <p class="detail-body">${escapeHTML(project.whatIDid || '')}</p>
@@ -268,10 +296,16 @@
     activeContent.skills.forEach(cat => {
       const isBadge = !!cat.badge;
       const itemsHtml = (cat.items || []).map(it => {
-        const isTodo = (it.name || '').startsWith('TODO:');
+        if ((it.name || '').startsWith('TODO:')) return '';
+        const proofLink = it.link
+          ? `<a href="${escapeHTML(it.link)}" target="_blank" rel="noopener noreferrer" class="skill-proof-link">${escapeHTML(it.linkLabel || 'View Code / PR')} &#x2197;</a>`
+          : '';
         return `
-          <li class="skill-item ${isTodo ? 'skill-item-todo' : ''}">
-            <span class="skill-name">${escapeHTML(it.name)}</span>
+          <li class="skill-item">
+            <div class="skill-item-top">
+              <span class="skill-name">${escapeHTML(it.name)}</span>
+              ${proofLink}
+            </div>
             <span class="skill-context">${escapeHTML(it.context)}</span>
           </li>
         `;
@@ -744,7 +778,7 @@
           title: "Zip Up Nation",
           status: "In Progress",
           summary: "E-commerce & community web platform currently in active development.",
-          problem: "TODO: Define the primary problem and user experience challenge being solved by Zip Up Nation.",
+          problem: "Creating a fast, mobile-first storefront and community layout that keeps product discovery clean across screen sizes.",
           whatIDid: "Designing the front-end user experience, typography, and responsive interface components.",
           stack: ["HTML5", "CSS3", "JavaScript"],
           link: "https://zipupnation.vercel.app/"
@@ -807,7 +841,7 @@
             { name: "HTML5", context: "Semantic structure, WCAG accessibility, landmarks" },
             { name: "CSS3", context: "Flexbox, Grid, custom properties, responsive math" },
             { name: "JavaScript", context: "Vanilla ES6+, DOM APIs, clean client-side logic" },
-            { name: "TODO: Add Language", context: "TODO: Specify other programming languages studied in 1st year (e.g. C, Python)" }
+            { name: "Python", context: "Schema validation, deterministic ML pipelines, and pytest suites", link: "https://github.com/S-AI-Projects/handson-ml3/pull/70", linkLabel: "handson-ml3 PR #70" }
           ]
         },
         {
