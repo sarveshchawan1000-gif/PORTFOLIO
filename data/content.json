@@ -65,6 +65,20 @@
         "JavaScript"
       ],
       "link": "https://zipupnation.vercel.app/"
+    },
+    {
+      "id": "uniquest-01",
+      "title": "UNIQUEST-01",
+      "status": "In-Progress",
+      "summary": "so we make this project for our \"CONSTRUCT-2.0\" .students needs multiple sources to practice multiple things, which can lead in multiple inconvenience. So our team solved that issue and make a website/web-app providing all the materials and resources in one place .",
+      "problem": "Students needs multiple sources to practice multiple things, which can lead in multiple inconvenience.",
+      "whatIDid": "I did the entire frontend of this project as well as i also did the research for making this project work ,",
+      "stack": [
+        "html5",
+        "css",
+        "javascript"
+      ],
+      "link": "https://uniquest-01.vercel.app/"
     }
   ],
   "skills": [
