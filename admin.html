@@ -4,8 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Admin — Sarvesh Portfolio</title>
-  <!-- Password loaded from local admin.config.js (gitignored — never pushed) -->
-  <script src="./admin.config.js" onerror="window._configMissing=true"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
 
@@ -467,7 +465,7 @@
       <label for="gate-pass">Password</label>
       <input type="password" id="gate-pass" autocomplete="current-password" placeholder="••••••••" />
     </div>
-    <button class="btn btn-primary" style="width:100%" onclick="checkGate()">Enter</button>
+    <button class="btn btn-primary" style="width:100%" id="gate-submit">Enter</button>
     <div class="gate-error" id="gate-error"></div>
   </div>
 </div>
@@ -695,19 +693,22 @@
 ══════════════════════════════════════════════════ */
 
 const STORAGE_KEY = 'portfolio_content_v2026';
-// Password comes from admin.config.js (gitignored). Falls back to blocking access if missing.
-const ADMIN_PASS  = (typeof window.ADMIN_PASS !== 'undefined') ? window.ADMIN_PASS : null;
+// Password is stored as a SHA-256 hash — plaintext is never in the source code.
+// To change password: run  echo -n "newpassword" | shasum -a 256  and update the hash below.
+const PASS_HASH = '12ec62242e6b096f43a00187889188f27a7c2b6eb6e63006cfc0a35ba9810c82';
 
 let content = {};  // live working copy
 
 // ── Gate ─────────────────────────────────────────
-function checkGate() {
-  if (window._configMissing || ADMIN_PASS === null) {
-    document.getElementById('gate-error').textContent = 'admin.config.js not found. Run the site locally with the config file present.';
-    return;
-  }
-  const val = document.getElementById('gate-pass').value.trim();
-  if (val === ADMIN_PASS) {
+async function hashStr(str) {
+  const buf  = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2,'0')).join('');
+}
+
+async function checkGate() {
+  const val = document.getElementById('gate-pass').value;
+  const hashed = await hashStr(val.trim());
+  if (hashed === PASS_HASH) {
     document.getElementById('gate').style.display = 'none';
     document.getElementById('admin-shell').style.display = 'grid';
     initAdmin();
@@ -718,6 +719,8 @@ function checkGate() {
 document.getElementById('gate-pass').addEventListener('keydown', e => {
   if (e.key === 'Enter') checkGate();
 });
+// Make Enter button also async
+document.querySelector('#gate .btn-primary').addEventListener('click', checkGate);
 
 // ── Init ──────────────────────────────────────────
 async function initAdmin() {
