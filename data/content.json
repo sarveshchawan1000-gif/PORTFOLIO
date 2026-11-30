@@ -145,13 +145,18 @@
   "journey": [
     {
       "date": "2026",
-      "title": "Started B.Tech CSE (AI/ML) — 1st Year",
-      "body": "Commenced undergraduate studies in Computer Science & Engineering (AI/ML). Focused on computing foundations, discrete problem solving, and modern web interfaces."
+      "title": "Started B.Tech CSE (AI/ML) at NST-ADYPU — 1st Year",
+      "body": "Commenced undergraduate studies in Computer Science & Engineering (AI/ML) at NST-ADYPU (Expected graduation: 2030). Focused on computing foundations, discrete problem solving, and modern web interfaces."
     },
     {
       "date": "2026",
-      "title": "AMENDMENT — Hacktoberfest Winner (NST)",
-      "body": "Collaborated on AMENDMENT as the lead front-end designer. Designed the full web user interface, which won the Hacktoberfest event organized at NST."
+      "title": "AMENDMENT — Hacktoberfest Winner (NST-ADYPU)",
+      "body": "Collaborated on AMENDMENT as the lead front-end designer. Designed the full web user interface, which won the Hacktoberfest event organized at NST-ADYPU."
+    },
+    {
+      "date": "School Athletics",
+      "title": "Swimming — School Medal Winner",
+      "body": "Represented my school in swimming competitions and won medals."
     },
     {
       "date": "2026",

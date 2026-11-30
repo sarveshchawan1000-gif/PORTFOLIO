@@ -35,8 +35,8 @@
       scene: 'circuit'
     },
     journey: {
-      title: 'Journey — Sarvesh Chavan',
-      description: 'Chronological timeline of academic milestones, front-end builds, and hackathon wins.',
+      title: 'Education & Achievements — Sarvesh Chavan',
+      description: 'Academic background at NST-ADYPU, Hacktoberfest win, school swimming medals, and engineering journey.',
       scene: 'webSplit'
     },
     contact: {
