@@ -51,6 +51,17 @@
     if (saved) {
       try {
         activeContent = JSON.parse(saved);
+        // Merge any newly published projects from content.json that aren't in saved localStorage yet
+        if (defaultContent && Array.isArray(defaultContent.projects)) {
+          if (!Array.isArray(activeContent.projects)) activeContent.projects = [];
+          const existingIds = new Set(activeContent.projects.map(p => (p.id || p.title || '').toLowerCase()));
+          defaultContent.projects.forEach(proj => {
+            const key = (proj.id || proj.title || '').toLowerCase();
+            if (key && !existingIds.has(key)) {
+              activeContent.projects.push(proj);
+            }
+          });
+        }
       } catch (e) {
         console.error('Failed to parse localStorage content, resetting to default:', e);
         activeContent = JSON.parse(JSON.stringify(defaultContent));
@@ -736,7 +747,57 @@
           problem: "TODO: Define the primary problem and user experience challenge being solved by Zip Up Nation.",
           whatIDid: "Designing the front-end user experience, typography, and responsive interface components.",
           stack: ["HTML5", "CSS3", "JavaScript"],
-          link: "In Progress"
+          link: "https://zipupnation.vercel.app/"
+        },
+        {
+          id: "uniquest-01",
+          title: "UNIQUEST-01",
+          status: "In-Progress",
+          summary: "so we make this project for our \"CONSTRUCT-2.0\" .students needs multiple sources to practice multiple things, which can lead in multiple inconvenience. So our team solved that issue and make a website/web-app providing all the materials and resources in one place .",
+          problem: "Students needs multiple sources to practice multiple things, which can lead in multiple inconvenience.",
+          whatIDid: "I did the entire frontend of this project as well as i also did the research for making this project work ,",
+          stack: ["html5", "css", "javascript"],
+          link: "https://uniquest-01.vercel.app/"
+        },
+        {
+          id: "perplexity-explorer",
+          title: "perplexity-explorer",
+          status: "GitHub Repo",
+          summary: "Web application deployed at perplexity-explorer-iota.vercel.app with source code hosted on GitHub.",
+          problem: "Providing an interactive front-end interface for exploring Perplexity-style search and query workflows.",
+          whatIDid: "Built and deployed the front-end web interface and published the repository on GitHub.",
+          stack: ["HTML"],
+          link: "https://github.com/sarveshchawan1000-gif/perplexity-explorer"
+        },
+        {
+          id: "nexora",
+          title: "NEXORA",
+          status: "GitHub Repo",
+          summary: "Expiry guard project hosted on GitHub.",
+          problem: "Helping users track and guard against upcoming expirations.",
+          whatIDid: "Created and published the NEXORA repository on GitHub.",
+          stack: ["GitHub"],
+          link: "https://github.com/sarveshchawan1000-gif/NEXORA"
+        },
+        {
+          id: "groq-playground",
+          title: "groq-playground",
+          status: "GitHub Repo",
+          summary: "TypeScript web playground deployed at groq-playground-one.vercel.app with source code on GitHub.",
+          problem: "Creating a fast interactive playground interface for experimenting with Groq models and prompts.",
+          whatIDid: "Built the TypeScript application, deployed it to Vercel, and published the repository on GitHub.",
+          stack: ["TypeScript"],
+          link: "https://github.com/sarveshchawan1000-gif/groq-playground"
+        },
+        {
+          id: "token-space",
+          title: "token-space",
+          status: "GitHub Repo",
+          summary: "Interactive learning tool for exploring tokenization and 3D token/sentence vector spaces (deployed at token-space.vercel.app).",
+          problem: "Making tokenization and 3D token/sentence vector spaces intuitive to explore visually.",
+          whatIDid: "Built the interactive HTML-based learning tool, deployed it to Vercel, and published the repository on GitHub.",
+          stack: ["HTML"],
+          link: "https://github.com/sarveshchawan1000-gif/token-space"
         }
       ],
       skills: [
