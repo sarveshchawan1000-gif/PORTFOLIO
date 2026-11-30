@@ -79,6 +79,54 @@
         "javascript"
       ],
       "link": "https://uniquest-01.vercel.app/"
+    },
+    {
+      "id": "perplexity-explorer",
+      "title": "perplexity-explorer",
+      "status": "GitHub Repo",
+      "summary": "Web application deployed at perplexity-explorer-iota.vercel.app with source code hosted on GitHub.",
+      "problem": "Providing an interactive front-end interface for exploring Perplexity-style search and query workflows.",
+      "whatIDid": "Built and deployed the front-end web interface and published the repository on GitHub.",
+      "stack": [
+        "HTML"
+      ],
+      "link": "https://github.com/sarveshchawan1000-gif/perplexity-explorer"
+    },
+    {
+      "id": "nexora",
+      "title": "NEXORA",
+      "status": "GitHub Repo",
+      "summary": "Expiry guard project hosted on GitHub.",
+      "problem": "Helping users track and guard against upcoming expirations.",
+      "whatIDid": "Created and published the NEXORA repository on GitHub.",
+      "stack": [
+        "GitHub"
+      ],
+      "link": "https://github.com/sarveshchawan1000-gif/NEXORA"
+    },
+    {
+      "id": "groq-playground",
+      "title": "groq-playground",
+      "status": "GitHub Repo",
+      "summary": "TypeScript web playground deployed at groq-playground-one.vercel.app with source code on GitHub.",
+      "problem": "Creating a fast interactive playground interface for experimenting with Groq models and prompts.",
+      "whatIDid": "Built the TypeScript application, deployed it to Vercel, and published the repository on GitHub.",
+      "stack": [
+        "TypeScript"
+      ],
+      "link": "https://github.com/sarveshchawan1000-gif/groq-playground"
+    },
+    {
+      "id": "token-space",
+      "title": "token-space",
+      "status": "GitHub Repo",
+      "summary": "Interactive learning tool for exploring tokenization and 3D token/sentence vector spaces (deployed at token-space.vercel.app).",
+      "problem": "Making tokenization and 3D token/sentence vector spaces intuitive to explore visually.",
+      "whatIDid": "Built the interactive HTML-based learning tool, deployed it to Vercel, and published the repository on GitHub.",
+      "stack": [
+        "HTML"
+      ],
+      "link": "https://github.com/sarveshchawan1000-gif/token-space"
     }
   ],
   "skills": [
