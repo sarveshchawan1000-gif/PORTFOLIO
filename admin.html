@@ -441,13 +441,14 @@
     }
 
     /* Responsive */
-    @media (max-width: 700px) {
+    @media (max-width: 760px) {
       .admin-wrap { grid-template-columns: 1fr; }
-      .sidebar { position: static; height: auto; flex-direction: row; flex-wrap: wrap; padding: 1rem; }
-      .sidebar-logo { border-bottom: none; padding-bottom: 0; margin-bottom: 0; }
-      .sidebar-nav { display: flex; flex-direction: row; flex: none; }
-      .sidebar-nav a { padding: 0.5rem 0.75rem; border-left: none; border-bottom: 2px solid transparent; font-size: 0.75rem; }
+      .sidebar { position: static; height: auto; flex-direction: column; gap: 0.75rem; padding: 1rem; }
+      .sidebar-logo { border-bottom: none; padding: 0; margin-bottom: 0; }
+      .sidebar-nav { display: flex; flex-direction: row; flex-wrap: wrap; gap: 0.25rem; flex: none; }
+      .sidebar-nav a { padding: 0.45rem 0.65rem; border-left: none; border-bottom: 2px solid transparent; font-size: 0.75rem; }
       .sidebar-nav a.active { border-bottom-color: var(--red); }
+      .sidebar-footer { padding: 0.75rem 0 0; }
       .main-area { padding: 1.5rem 1rem 3rem; }
       .grid-2 { grid-template-columns: 1fr; }
     }
@@ -483,14 +484,20 @@
       <li><a href="#" class="active" data-section="personal"><span class="nav-icon">👤</span> Personal</a></li>
       <li><a href="#" data-section="about"><span class="nav-icon">📝</span> About</a></li>
       <li><a href="#" data-section="projects"><span class="nav-icon">🛠</span> Projects</a></li>
+      <li><a href="#" data-section="open-source"><span class="nav-icon">🔀</span> Open Source</a></li>
       <li><a href="#" data-section="skills"><span class="nav-icon">⚡</span> Skills</a></li>
+      <li><a href="#" data-section="education"><span class="nav-icon">🎓</span> Education</a></li>
       <li><a href="#" data-section="journey"><span class="nav-icon">🗺</span> Journey</a></li>
       <li><a href="#" data-section="contact"><span class="nav-icon">📬</span> Contact</a></li>
       <li><a href="#" data-section="photo"><span class="nav-icon">🖼</span> Photo</a></li>
       <li><a href="#" data-section="export"><span class="nav-icon">💾</span> Export / Reset</a></li>
     </ul>
     <div class="sidebar-footer">
-      Saves to localStorage<br>locally — no server.
+      <div id="db-sync-status">Connecting…</div>
+      <div style="margin-top:0.75rem;display:flex;gap:0.5rem;flex-wrap:wrap">
+        <a href="./index.html" class="btn btn-ghost" style="font-size:0.7rem;padding:0.3rem 0.6rem;text-decoration:none">View Site ↗</a>
+        <button type="button" class="btn btn-ghost" style="font-size:0.7rem;padding:0.3rem 0.6rem" onclick="logoutAdmin()">Log Out</button>
+      </div>
     </div>
   </aside>
 
@@ -577,6 +584,23 @@
       </div>
     </div>
 
+    <!-- ─── OPEN SOURCE ─── -->
+    <div id="sec-open-source" class="section">
+      <div class="card">
+        <div class="card-title">Open Source Overview</div>
+        <div class="field"><label>Introduction</label><textarea id="os-intro" rows="2"></textarea></div>
+        <div class="field"><label>All PRs GitHub Filter URL</label><input type="url" id="os-all-url" /></div>
+      </div>
+
+      <div id="open-source-list" class="list-editor"></div>
+      <button class="btn btn-add" onclick="addOpenSourcePR()">＋ Add Pull Request</button>
+
+      <div class="action-bar">
+        <button class="btn btn-primary" onclick="saveSection('open-source')">💾 Save Open Source</button>
+        <span class="save-status" id="status-open-source"></span>
+      </div>
+    </div>
+
     <!-- ─── SKILLS ─── -->
     <div id="sec-skills" class="section">
       <div id="skills-list" class="list-editor"></div>
@@ -585,6 +609,28 @@
       <div class="action-bar">
         <button class="btn btn-primary" onclick="saveSection('skills')">💾 Save Skills</button>
         <span class="save-status" id="status-skills"></span>
+      </div>
+    </div>
+
+    <!-- ─── EDUCATION & ACHIEVEMENTS ─── -->
+    <div id="sec-education" class="section">
+      <div class="card">
+        <div class="card-title">Education</div>
+        <div class="field"><label>Degree / Program</label><input type="text" id="ed-degree" /></div>
+        <div class="field"><label>Institution</label><input type="text" id="ed-institution" /></div>
+        <div class="field"><label>Year &amp; Expected Graduation</label><input type="text" id="ed-meta" /></div>
+        <div class="field"><label>Description</label><textarea id="ed-desc" rows="3"></textarea></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Achievements</div>
+        <div id="achievements-list-editor" class="list-editor"></div>
+        <button class="btn btn-add" onclick="addAchievement()">＋ Add Achievement</button>
+      </div>
+
+      <div class="action-bar">
+        <button class="btn btn-primary" onclick="saveSection('education')">💾 Save Education &amp; Achievements</button>
+        <span class="save-status" id="status-education"></span>
       </div>
     </div>
 
@@ -688,71 +734,150 @@
 <script>
 /* ══════════════════════════════════════════════════
    ADMIN PANEL — Sarvesh Portfolio
-   Saves to localStorage key: 'portfolio_content_v2026'
-   Same key the main site reads.
+   Authenticates via /api/auth/* (HttpOnly cookie)
+   Persists content via /api/content (Supabase DB)
 ══════════════════════════════════════════════════ */
 
 const STORAGE_KEY = 'portfolio_content_v2026';
-// Password is stored as a SHA-256 hash — plaintext is never in the source code.
-// To change password: run  echo -n "newpassword" | shasum -a 256  and update the hash below.
-const PASS_HASH = '12ec62242e6b096f43a00187889188f27a7c2b6eb6e63006cfc0a35ba9810c82';
-
 let content = {};  // live working copy
+let isSaving = false;
 
-// ── Gate ─────────────────────────────────────────
-async function hashStr(str) {
-  const buf  = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
-  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2,'0')).join('');
+// ── Server-Backed Auth Gate ───────────────────────
+async function checkExistingSession() {
+  try {
+    const res = await fetch('/api/auth/session', { cache: 'no-store' });
+    if (res.ok) {
+      const data = await res.json();
+      if (data.authenticated) {
+        unlockAdminShell();
+        await initAdmin();
+        return;
+      }
+    }
+  } catch {
+    // Offline or API unavailable — keep login gate visible
+  }
+}
+
+function unlockAdminShell() {
+  document.getElementById('gate').style.display = 'none';
+  document.getElementById('admin-shell').style.display = 'grid';
+}
+
+function showLoginGate(msg = '') {
+  document.getElementById('admin-shell').style.display = 'none';
+  document.getElementById('gate').style.display = 'flex';
+  document.getElementById('gate-error').textContent = msg;
 }
 
 async function checkGate() {
-  const val = document.getElementById('gate-pass').value;
-  const hashed = await hashStr(val.trim());
-  if (hashed === PASS_HASH) {
-    document.getElementById('gate').style.display = 'none';
-    document.getElementById('admin-shell').style.display = 'grid';
-    initAdmin();
-  } else {
-    document.getElementById('gate-error').textContent = 'Incorrect password.';
+  const passInput = document.getElementById('gate-pass');
+  const submitBtn = document.getElementById('gate-submit');
+  const errEl     = document.getElementById('gate-error');
+  const password  = passInput.value.trim();
+
+  if (!password) {
+    errEl.textContent = 'Please enter your admin password.';
+    return;
+  }
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Signing in…';
+  errEl.textContent = '';
+
+  try {
+    const res = await fetch('/api/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ password })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      errEl.textContent = data.error || 'Authentication failed.';
+      return;
+    }
+    passInput.value = '';
+    unlockAdminShell();
+    await initAdmin();
+  } catch {
+    errEl.textContent = 'Could not reach /api/auth/login. Check deployment or network.';
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Enter';
   }
 }
+
+async function logoutAdmin() {
+  try {
+    await fetch('/api/auth/logout', { method: 'POST' });
+  } catch {}
+  showLoginGate('Signed out.');
+}
+
 document.getElementById('gate-pass').addEventListener('keydown', e => {
   if (e.key === 'Enter') checkGate();
 });
-// Make Enter button also async
-document.querySelector('#gate .btn-primary').addEventListener('click', checkGate);
+document.getElementById('gate-submit').addEventListener('click', checkGate);
+checkExistingSession();
 
 // ── Init ──────────────────────────────────────────
+function setDbStatus(text, isError = false) {
+  const el = document.getElementById('db-sync-status');
+  if (!el) return;
+  el.textContent = text;
+  el.style.color = isError ? 'var(--red)' : 'var(--muted)';
+}
+
 async function initAdmin() {
-  // Try localStorage first, then fetch content.json
-  const stored = localStorage.getItem(STORAGE_KEY);
-  if (stored) {
-    try { content = JSON.parse(stored); }
-    catch { content = {}; }
+  setDbStatus('Loading from database…');
+  let loaded = false;
+
+  try {
+    const apiRes = await fetch('/api/content', { cache: 'no-store' });
+    if (apiRes.ok) {
+      const payload = await apiRes.json();
+      if (payload && payload.data) {
+        content = payload.data;
+        loaded = true;
+        const ts = payload.updated_at ? new Date(payload.updated_at).toLocaleTimeString() : 'just now';
+        setDbStatus(`Synced with DB (${ts})`);
+      }
+    } else if (apiRes.status === 404) {
+      setDbStatus('DB empty — seeded from content.json');
+    } else if (apiRes.status === 503) {
+      setDbStatus('DB not configured (fallback mode)', true);
+    }
+  } catch {
+    setDbStatus('API unreachable (fallback mode)', true);
   }
-  if (!content || !content.personal) {
+
+  if (!loaded) {
     try {
-      const r = await fetch('./data/content.json');
+      const r = await fetch('./data/content.json', { cache: 'no-store' });
       content = await r.json();
+      loaded = true;
     } catch {
-      showToast('Could not load content.json — running empty.', 'error');
-      content = { personal:{}, about:{}, projects:[], skills:[], journey:[], contact:{} };
+      showToast('Could not load content from server or content.json.', 'error');
+      content = { personal:{}, about:{}, projects:[], openSource:{prs:[]}, skills:[], education:{}, achievements:[], journey:[], contact:{} };
     }
   }
+
   populateAll();
   initSidebarNav();
 }
 
 // ── Sidebar navigation ─────────────────────────────
 const sectionMeta = {
-  personal: { heading: 'Personal Info',   desc: 'Your name, tagline, roles and availability.' },
-  about:    { heading: 'About Section',   desc: 'Lead paragraph, interests, and working principles.' },
-  projects: { heading: 'Projects',        desc: 'Portfolio projects you have built or are building.' },
-  skills:   { heading: 'Skills',          desc: 'Skill categories and individual skill items.' },
-  journey:  { heading: 'Journey',         desc: 'Chronological milestones and achievements.' },
-  contact:  { heading: 'Contact',         desc: 'Email, social links, and availability.' },
-  photo:    { heading: 'Profile Photo',   desc: 'Preview and update your profile photo.' },
-  export:   { heading: 'Export / Reset',  desc: 'Download content.json or reset to defaults.' },
+  personal:      { heading: 'Personal Info',            desc: 'Your name, tagline, roles and availability.' },
+  about:         { heading: 'About Section',            desc: 'Lead paragraph, interests, and working principles.' },
+  projects:      { heading: 'Projects',                 desc: 'Portfolio projects, architecture, and repository links.' },
+  'open-source': { heading: 'Open Source Contributions',desc: 'Pull requests, task IDs, modifications, and rationales.' },
+  skills:        { heading: 'Skills',                   desc: 'Skill categories, items, and proof links.' },
+  education:     { heading: 'Education & Achievements', desc: 'Degree, institution, graduation year, and verified achievements.' },
+  journey:       { heading: 'Journey',                  desc: 'Chronological milestones and timeline.' },
+  contact:       { heading: 'Contact',                  desc: 'Email, social links, and availability.' },
+  photo:         { heading: 'Profile Photo',            desc: 'Preview and update your profile photo.' },
+  export:        { heading: 'Export / Reset',           desc: 'Download content.json or reset to defaults.' },
 };
 
 function initSidebarNav() {
@@ -775,7 +900,9 @@ function populateAll() {
   populatePersonal();
   populateAbout();
   populateProjects();
+  populateOpenSource();
   populateSkills();
+  populateEducation();
   populateJourney();
   populateContact();
 }
@@ -807,9 +934,27 @@ function populateProjects() {
   renderProjects(content.projects || []);
 }
 
+// ─ Open Source ─
+function populateOpenSource() {
+  const os = content.openSource || {};
+  setVal('os-intro', os.intro || '');
+  setVal('os-all-url', os.allPrsUrl || '');
+  renderOpenSourcePRs(os.prs || []);
+}
+
 // ─ Skills ─
 function populateSkills() {
   renderSkills(content.skills || []);
+}
+
+// ─ Education & Achievements ─
+function populateEducation() {
+  const ed = content.education || {};
+  setVal('ed-degree', ed.degree || '');
+  setVal('ed-institution', ed.institution || '');
+  setVal('ed-meta', ed.meta || '');
+  setVal('ed-desc', ed.description || '');
+  renderAchievementsEditor(content.achievements || []);
 }
 
 // ─ Journey ─
@@ -829,10 +974,64 @@ function populateContact() {
   setVal('c-avail-text',   c.availabilityText   || '');
 }
 
-// ── Save sections ─────────────────────────────────
-function saveSection(sec) {
+// ── Validation & Server Save ──────────────────────
+function isValidHttpUrl(val) {
+  if (!val) return true;
+  return /^https?:\/\/.+/i.test(val);
+}
+
+function validateCandidate(sec, candidate) {
+  if (sec === 'personal' && !candidate.personal.name) {
+    return 'Name cannot be empty.';
+  }
+  if (sec === 'projects') {
+    for (let i = 0; i < candidate.projects.length; i++) {
+      const p = candidate.projects[i];
+      if (!p.title) return `Project ${i + 1}: Title is required.`;
+      if (p.link && !isValidHttpUrl(p.link)) return `Project "${p.title}": Link must start with http:// or https://.`;
+    }
+  }
+  if (sec === 'open-source') {
+    if (candidate.openSource.allPrsUrl && !isValidHttpUrl(candidate.openSource.allPrsUrl)) {
+      return 'All PRs URL must start with http:// or https://.';
+    }
+    for (let i = 0; i < candidate.openSource.prs.length; i++) {
+      const pr = candidate.openSource.prs[i];
+      if (!pr.title) return `PR ${i + 1}: Title is required.`;
+      if (!pr.url || !isValidHttpUrl(pr.url)) return `PR ${i + 1}: Valid GitHub PR URL is required.`;
+    }
+  }
+  if (sec === 'skills') {
+    for (let i = 0; i < candidate.skills.length; i++) {
+      const cat = candidate.skills[i];
+      if (!cat.category) return `Skill Category ${i + 1}: Category name is required.`;
+      for (const item of cat.items) {
+        if (item.link && !isValidHttpUrl(item.link)) return `Skill "${item.name}": Link must start with http:// or https://.`;
+      }
+    }
+  }
+  if (sec === 'education') {
+    for (let i = 0; i < candidate.achievements.length; i++) {
+      const a = candidate.achievements[i];
+      if (!a.title) return `Achievement ${i + 1}: Title is required.`;
+      if (a.verifyUrl && !isValidHttpUrl(a.verifyUrl)) return `Achievement "${a.title}": Verification URL must start with http:// or https://.`;
+    }
+  }
+  if (sec === 'contact') {
+    if (candidate.contact.github && !isValidHttpUrl(candidate.contact.github)) return 'GitHub URL must start with http:// or https://.';
+    if (candidate.contact.linkedin && !isValidHttpUrl(candidate.contact.linkedin)) return 'LinkedIn URL must start with http:// or https://.';
+    if (candidate.contact.resume && !isValidHttpUrl(candidate.contact.resume)) return 'Resume URL must start with http:// or https://.';
+  }
+  return null;
+}
+
+async function saveSection(sec) {
+  if (isSaving) return;
+
+  const candidate = JSON.parse(JSON.stringify(content || {}));
+
   if (sec === 'personal') {
-    content.personal = {
+    candidate.personal = {
       name:               getVal('p-name'),
       location:           getVal('p-location'),
       study:              getVal('p-study'),
@@ -843,7 +1042,7 @@ function saveSection(sec) {
     };
   }
   if (sec === 'about') {
-    content.about = {
+    candidate.about = {
       heading:    getVal('ab-heading'),
       lead:       getVal('ab-lead'),
       body:       getVal('ab-body'),
@@ -851,11 +1050,16 @@ function saveSection(sec) {
       principles: readPrinciples(),
     };
   }
-  if (sec === 'projects')  content.projects  = readProjects();
-  if (sec === 'skills')    content.skills    = readSkills();
-  if (sec === 'journey')   content.journey   = readJourneyItems();
+  if (sec === 'projects')    candidate.projects   = readProjects();
+  if (sec === 'open-source') candidate.openSource = readOpenSource();
+  if (sec === 'skills')      candidate.skills     = readSkills();
+  if (sec === 'education') {
+    candidate.education    = readEducation();
+    candidate.achievements = readAchievements();
+  }
+  if (sec === 'journey')     candidate.journey    = readJourneyItems();
   if (sec === 'contact') {
-    content.contact = {
+    candidate.contact = {
       email:              getVal('c-email'),
       github:             getVal('c-github'),
       linkedin:           getVal('c-linkedin'),
@@ -865,13 +1069,56 @@ function saveSection(sec) {
       availabilityText:   getVal('c-avail-text'),
     };
   }
-  persist();
-  flashStatus('status-' + sec, '✓ Saved');
-  showToast('Changes saved — reload the main site to see them.', 'success');
-}
 
-function persist() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(content));
+  const errMsg = validateCandidate(sec, candidate);
+  if (errMsg) {
+    flashStatus('status-' + sec, errMsg, true);
+    showToast(errMsg, 'error');
+    return;
+  }
+
+  isSaving = true;
+  const btn = document.querySelector(`#sec-${sec} .action-bar .btn-primary`);
+  const origLabel = btn ? btn.textContent : '';
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = 'Saving…';
+  }
+  flashStatus('status-' + sec, 'Saving to database…', false, false);
+
+  try {
+    const res = await fetch('/api/content', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ data: candidate })
+    });
+    const result = await res.json().catch(() => ({}));
+
+    if (res.status === 401) {
+      showLoginGate('Session expired. Please log in again to save your edits.');
+      showToast('Session expired — your unsaved edits are still in the form.', 'error');
+      return;
+    }
+    if (!res.ok) {
+      throw new Error(result.error || `Save failed (HTTP ${res.status})`);
+    }
+
+    content = result.data || candidate;
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(content)); } catch {}
+    const ts = result.updated_at ? new Date(result.updated_at).toLocaleTimeString() : 'just now';
+    setDbStatus(`Synced with DB (${ts})`);
+    flashStatus('status-' + sec, '✓ Saved to live database');
+    showToast('Saved! Changes are now live on the main site.', 'success');
+  } catch (err) {
+    flashStatus('status-' + sec, `✕ ${err.message}`, true);
+    showToast(`Save failed: ${err.message}. Your edits were kept.`, 'error');
+  } finally {
+    isSaving = false;
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = origLabel;
+    }
+  }
 }
 
 // ── Principles ────────────────────────────────────
@@ -941,6 +1188,7 @@ function makeProjectCard(i, p) {
     </div>
     <div class="field"><label>Summary</label><textarea class="pj-summary" rows="2">${esc(p.summary||'')}</textarea></div>
     <div class="field"><label>Problem</label><textarea class="pj-problem" rows="2">${esc(p.problem||'')}</textarea></div>
+    <div class="field"><label>Solution Architecture</label><textarea class="pj-arch" rows="2">${esc(p.architecture||'')}</textarea></div>
     <div class="field"><label>What I Did</label><textarea class="pj-did" rows="2">${esc(p.whatIDid||'')}</textarea></div>
     <div class="grid-2">
       <div class="field"><label>Stack (comma-separated)</label><input type="text" class="pj-stack" value="${esc(stackVal)}" /></div>
@@ -964,15 +1212,75 @@ function reindexProjects() {
 
 function readProjects() {
   return [...document.querySelectorAll('#projects-list .list-item-card')].map((c,i) => ({
-    id:       slugify(c.querySelector('.pj-title')?.value || `project-${i}`),
-    title:    c.querySelector('.pj-title')?.value   || '',
-    status:   c.querySelector('.pj-status')?.value  || '',
-    summary:  c.querySelector('.pj-summary')?.value || '',
-    problem:  c.querySelector('.pj-problem')?.value || '',
-    whatIDid: c.querySelector('.pj-did')?.value     || '',
-    stack:    (c.querySelector('.pj-stack')?.value || '').split(',').map(s=>s.trim()).filter(Boolean),
-    link:     c.querySelector('.pj-link')?.value    || '',
+    id:           slugify(c.querySelector('.pj-title')?.value || `project-${i}`),
+    title:        (c.querySelector('.pj-title')?.value   || '').trim(),
+    status:       (c.querySelector('.pj-status')?.value  || '').trim(),
+    summary:      (c.querySelector('.pj-summary')?.value || '').trim(),
+    problem:      (c.querySelector('.pj-problem')?.value || '').trim(),
+    architecture: (c.querySelector('.pj-arch')?.value    || '').trim(),
+    whatIDid:     (c.querySelector('.pj-did')?.value     || '').trim(),
+    stack:        (c.querySelector('.pj-stack')?.value || '').split(',').map(s=>s.trim()).filter(Boolean),
+    link:         (c.querySelector('.pj-link')?.value    || '').trim(),
   }));
+}
+
+// ── Open Source PRs ───────────────────────────────
+function renderOpenSourcePRs(arr) {
+  const el = document.getElementById('open-source-list');
+  el.innerHTML = '';
+  arr.forEach((pr, i) => el.appendChild(makeOpenSourcePRCard(i, pr)));
+}
+
+function makeOpenSourcePRCard(i, pr) {
+  const div = document.createElement('div');
+  div.className = 'list-item-card';
+  div.innerHTML = `
+    <div class="list-item-header">
+      <span class="list-item-num">Pull Request ${i + 1}</span>
+      <button class="btn btn-danger" onclick="this.closest('.list-item-card').remove();reindexOpenSource()">✕ Remove</button>
+    </div>
+    <div class="grid-2">
+      <div class="field"><label>Repository</label><input type="text" class="os-repo" value="${esc(pr.repo || 'S-AI-Projects/handson-ml3')}" /></div>
+      <div class="field"><label>Task ID</label><input type="text" class="os-task" value="${esc(pr.taskId || '')}" placeholder="e.g. R33-T060" /></div>
+    </div>
+    <div class="grid-2">
+      <div class="field"><label>PR Number</label><input type="number" class="os-num" value="${esc(pr.number || '')}" /></div>
+      <div class="field"><label>Status</label><input type="text" class="os-status" value="${esc(pr.status || 'Open')}" /></div>
+    </div>
+    <div class="field"><label>PR Title</label><input type="text" class="os-title" value="${esc(pr.title || '')}" /></div>
+    <div class="field"><label>GitHub PR URL</label><input type="url" class="os-url" value="${esc(pr.url || '')}" /></div>
+    <div class="field"><label>Code Modifications</label><textarea class="os-mod" rows="2">${esc(pr.modifications || '')}</textarea></div>
+    <div class="field"><label>Technical Rationale</label><textarea class="os-rat" rows="2">${esc(pr.rationale || '')}</textarea></div>
+  `;
+  return div;
+}
+
+function addOpenSourcePR() {
+  const el = document.getElementById('open-source-list');
+  el.appendChild(makeOpenSourcePRCard(el.children.length, { repo: 'S-AI-Projects/handson-ml3', status: 'Open' }));
+}
+
+function reindexOpenSource() {
+  document.querySelectorAll('#open-source-list .list-item-card').forEach((c, i) => {
+    c.querySelector('.list-item-num').textContent = `Pull Request ${i + 1}`;
+  });
+}
+
+function readOpenSource() {
+  return {
+    intro:     getVal('os-intro'),
+    allPrsUrl: getVal('os-all-url'),
+    prs: [...document.querySelectorAll('#open-source-list .list-item-card')].map(c => ({
+      number:        Number(c.querySelector('.os-num')?.value || 0) || undefined,
+      repo:          (c.querySelector('.os-repo')?.value   || '').trim(),
+      taskId:        (c.querySelector('.os-task')?.value   || '').trim(),
+      status:        (c.querySelector('.os-status')?.value || 'Open').trim(),
+      title:         (c.querySelector('.os-title')?.value  || '').trim(),
+      url:           (c.querySelector('.os-url')?.value    || '').trim(),
+      modifications: (c.querySelector('.os-mod')?.value    || '').trim(),
+      rationale:     (c.querySelector('.os-rat')?.value    || '').trim(),
+    }))
+  };
 }
 
 // ── Skills ───────────────────────────────────────
@@ -990,8 +1298,12 @@ function makeSkillCategoryCard(i, cat) {
         <button class="btn btn-danger" style="font-size:0.65rem;padding:0.2rem 0.5rem" onclick="this.closest('.list-item-card').remove()">✕</button>
       </div>
       <div class="grid-2">
-        <div class="field" style="margin-bottom:0"><label>Name</label><input type="text" class="sk-name" value="${esc(item.name||'')}" /></div>
-        <div class="field" style="margin-bottom:0"><label>Context</label><input type="text" class="sk-ctx" value="${esc(item.context||'')}" /></div>
+        <div class="field" style="margin-bottom:0.5rem"><label>Name</label><input type="text" class="sk-name" value="${esc(item.name||'')}" /></div>
+        <div class="field" style="margin-bottom:0.5rem"><label>Context</label><input type="text" class="sk-ctx" value="${esc(item.context||'')}" /></div>
+      </div>
+      <div class="grid-2">
+        <div class="field" style="margin-bottom:0"><label>Proof Link URL</label><input type="url" class="sk-link" value="${esc(item.link||'')}" placeholder="https://github.com/..." /></div>
+        <div class="field" style="margin-bottom:0"><label>Link Label</label><input type="text" class="sk-link-label" value="${esc(item.linkLabel||'')}" placeholder="e.g. handson-ml3 PR #70" /></div>
       </div>
     </div>
   `).join('');
@@ -1030,8 +1342,12 @@ function addSkillItem(btn) {
         <button class="btn btn-danger" style="font-size:0.65rem;padding:0.2rem 0.5rem" onclick="this.closest('.list-item-card').remove()">✕</button>
       </div>
       <div class="grid-2">
-        <div class="field" style="margin-bottom:0"><label>Name</label><input type="text" class="sk-name" value="" /></div>
-        <div class="field" style="margin-bottom:0"><label>Context</label><input type="text" class="sk-ctx" value="" /></div>
+        <div class="field" style="margin-bottom:0.5rem"><label>Name</label><input type="text" class="sk-name" value="" /></div>
+        <div class="field" style="margin-bottom:0.5rem"><label>Context</label><input type="text" class="sk-ctx" value="" /></div>
+      </div>
+      <div class="grid-2">
+        <div class="field" style="margin-bottom:0"><label>Proof Link URL</label><input type="url" class="sk-link" value="" placeholder="https://github.com/..." /></div>
+        <div class="field" style="margin-bottom:0"><label>Link Label</label><input type="text" class="sk-link-label" value="" placeholder="e.g. handson-ml3 PR #70" /></div>
       </div>
     </div>`;
   list.appendChild(tmp.firstElementChild);
@@ -1039,12 +1355,66 @@ function addSkillItem(btn) {
 
 function readSkills() {
   return [...document.querySelectorAll('#skills-list [data-cat-idx]')].map(cat => ({
-    category: cat.querySelector('.sk-cat-name')?.value || '',
-    badge:    cat.querySelector('.sk-badge')?.value    || undefined,
+    category: (cat.querySelector('.sk-cat-name')?.value || '').trim(),
+    badge:    (cat.querySelector('.sk-badge')?.value    || '').trim() || undefined,
     items:    [...cat.querySelectorAll('.sk-items-list .list-item-card')].map(item => ({
-      name:    item.querySelector('.sk-name')?.value || '',
-      context: item.querySelector('.sk-ctx')?.value  || '',
+      name:      (item.querySelector('.sk-name')?.value       || '').trim(),
+      context:   (item.querySelector('.sk-ctx')?.value        || '').trim(),
+      link:      (item.querySelector('.sk-link')?.value       || '').trim() || undefined,
+      linkLabel: (item.querySelector('.sk-link-label')?.value || '').trim() || undefined,
     })),
+  }));
+}
+
+// ── Education & Achievements ──────────────────────
+function renderAchievementsEditor(arr) {
+  const el = document.getElementById('achievements-list-editor');
+  el.innerHTML = '';
+  arr.forEach((ach, i) => el.appendChild(makeAchievementCard(i, ach)));
+}
+
+function makeAchievementCard(i, ach) {
+  const div = document.createElement('div');
+  div.className = 'list-item-card';
+  div.innerHTML = `
+    <div class="list-item-header">
+      <span class="list-item-num">Achievement ${i + 1}</span>
+      <button class="btn btn-danger" onclick="this.closest('.list-item-card').remove()">✕ Remove</button>
+    </div>
+    <div class="grid-2">
+      <div class="field"><label>Title</label><input type="text" class="ach-title" value="${esc(ach.title || '')}" /></div>
+      <div class="field"><label>Year / Badge</label><input type="text" class="ach-badge" value="${esc(ach.badge || '')}" placeholder="e.g. 2026" /></div>
+    </div>
+    <div class="field"><label>Description</label><textarea class="ach-desc" rows="2">${esc(ach.description || '')}</textarea></div>
+    <div class="grid-2">
+      <div class="field"><label>Verification URL (optional)</label><input type="url" class="ach-url" value="${esc(ach.verifyUrl || '')}" /></div>
+      <div class="field"><label>Verification Label</label><input type="text" class="ach-label" value="${esc(ach.verifyLabel || '')}" placeholder="e.g. Verify on GitHub" /></div>
+    </div>
+  `;
+  return div;
+}
+
+function addAchievement() {
+  const el = document.getElementById('achievements-list-editor');
+  el.appendChild(makeAchievementCard(el.children.length, {}));
+}
+
+function readEducation() {
+  return {
+    degree:      getVal('ed-degree'),
+    institution: getVal('ed-institution'),
+    meta:        getVal('ed-meta'),
+    description: getVal('ed-desc'),
+  };
+}
+
+function readAchievements() {
+  return [...document.querySelectorAll('#achievements-list-editor .list-item-card')].map(c => ({
+    title:       (c.querySelector('.ach-title')?.value || '').trim(),
+    badge:       (c.querySelector('.ach-badge')?.value || '').trim(),
+    description: (c.querySelector('.ach-desc')?.value  || '').trim(),
+    verifyUrl:   (c.querySelector('.ach-url')?.value   || '').trim(),
+    verifyLabel: (c.querySelector('.ach-label')?.value || '').trim(),
   }));
 }
 
@@ -1167,18 +1537,46 @@ function exportJSON() {
   showToast('content.json downloaded!', 'success');
 }
 
+async function pushFullContent(nextData, successMsg) {
+  const res = await fetch('/api/content', {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ data: nextData })
+  });
+  const result = await res.json().catch(() => ({}));
+  if (res.status === 401) {
+    showLoginGate('Session expired. Please log in again.');
+    throw new Error('Session expired.');
+  }
+  if (!res.ok) {
+    throw new Error(result.error || `HTTP ${res.status}`);
+  }
+  content = result.data || nextData;
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(content)); } catch {}
+  const ts = result.updated_at ? new Date(result.updated_at).toLocaleTimeString() : 'just now';
+  setDbStatus(`Synced with DB (${ts})`);
+  populateAll();
+  showToast(successMsg, 'success');
+}
+
 function importJSON(e) {
   const file = e.target.files[0];
   if (!file) return;
   const reader = new FileReader();
-  reader.onload = ev => {
+  reader.onload = async ev => {
+    let parsed;
     try {
-      content = JSON.parse(ev.target.result);
-      persist();
-      populateAll();
-      showToast('Content imported successfully!', 'success');
+      parsed = JSON.parse(ev.target.result);
     } catch {
       showToast('Invalid JSON file.', 'error');
+      return;
+    }
+    try {
+      await pushFullContent(parsed, 'Content imported and saved to database!');
+    } catch (err) {
+      content = parsed;
+      populateAll();
+      showToast(`Imported into editor, but DB save failed: ${err.message}`, 'error');
     }
   };
   reader.readAsText(file);
@@ -1186,16 +1584,14 @@ function importJSON(e) {
 }
 
 async function resetAll() {
-  if (!confirm('Reset all edits to the original content.json? This cannot be undone.')) return;
-  localStorage.removeItem(STORAGE_KEY);
+  if (!confirm('Reset live database content to the original content.json defaults? This cannot be undone.')) return;
   try {
-    const r = await fetch('./data/content.json');
-    content  = await r.json();
-  } catch {
-    content = {};
+    const r = await fetch('./data/content.json', { cache: 'no-store' });
+    const defaults = await r.json();
+    await pushFullContent(defaults, 'Database reset to content.json defaults.');
+  } catch (err) {
+    showToast(`Reset failed: ${err.message}`, 'error');
   }
-  populateAll();
-  showToast('Reset to defaults.', 'success');
 }
 
 // ── Helpers ───────────────────────────────────────
@@ -1218,12 +1614,16 @@ function reindexList(listId, label) {
     if (num) num.textContent = `${label} ${i+1}`;
   });
 }
-function flashStatus(id, msg) {
+let flashTimers = {};
+function flashStatus(id, msg, isError = false, autoClear = true) {
   const el = document.getElementById(id);
   if (!el) return;
+  clearTimeout(flashTimers[id]);
   el.textContent = msg;
-  el.className   = 'save-status saved';
-  setTimeout(() => { el.textContent = ''; el.className = 'save-status'; }, 3000);
+  el.className   = `save-status ${isError ? 'error' : 'saved'}`;
+  if (autoClear) {
+    flashTimers[id] = setTimeout(() => { el.textContent = ''; el.className = 'save-status'; }, 4000);
+  }
 }
 
 let toastTimer;

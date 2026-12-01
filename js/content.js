@@ -32,64 +32,81 @@
 
   // --- Content Loading ---
   async function loadContent() {
+    let loadedFromApi = false;
     try {
-      const response = await fetch('./data/content.json');
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      defaultContent = await response.json();
+      const apiRes = await fetch('/api/content', { cache: 'no-store' });
+      if (apiRes.ok) {
+        const payload = await apiRes.json();
+        if (payload && payload.data && typeof payload.data === 'object') {
+          defaultContent = payload.data;
+          activeContent = JSON.parse(JSON.stringify(payload.data));
+          loadedFromApi = true;
+        }
+      }
     } catch (err) {
-      console.warn('Could not fetch /data/content.json, using bundled fallback:', err);
-      defaultContent = getBundledFallback();
+      // Backend not configured or unreachable — fall back to static JSON below
     }
 
-    // Clean up any legacy unversioned storage
-    try {
-      localStorage.removeItem('portfolio_content');
-    } catch (e) {}
-
-    // Check localStorage for saved edits
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved) {
+    if (!loadedFromApi) {
       try {
-        activeContent = JSON.parse(saved);
-        // Merge any newly published projects from content.json and clear stale TODOs
-        if (defaultContent && Array.isArray(defaultContent.projects)) {
-          if (!Array.isArray(activeContent.projects)) activeContent.projects = [];
-          const defaultById = new Map(defaultContent.projects.map(p => [(p.id || p.title || '').toLowerCase(), p]));
-          activeContent.projects = activeContent.projects.map(proj => {
-            const def = defaultById.get((proj.id || proj.title || '').toLowerCase());
-            if (!def) return proj;
-            const merged = Object.assign({}, proj);
-            if (!merged.problem || String(merged.problem).includes('TODO:')) merged.problem = def.problem;
-            if (!merged.architecture && def.architecture) merged.architecture = def.architecture;
-            return merged;
-          });
-          const existingIds = new Set(activeContent.projects.map(p => (p.id || p.title || '').toLowerCase()));
-          defaultContent.projects.forEach(proj => {
-            const key = (proj.id || proj.title || '').toLowerCase();
-            if (key && !existingIds.has(key)) {
-              activeContent.projects.push(proj);
-            }
-          });
-        }
-        // Upgrade skills if saved localStorage has TODOs or lacks proof links
-        if (defaultContent && Array.isArray(defaultContent.skills)) {
-          const hasTodoOrUnlinked = !Array.isArray(activeContent.skills) || activeContent.skills.some(cat =>
-            (cat.items || []).some(it => String(it.name || '').includes('TODO:') || !it.link)
-          );
-          if (hasTodoOrUnlinked) {
-            activeContent.skills = JSON.parse(JSON.stringify(defaultContent.skills));
+        const response = await fetch('./data/content.json');
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        defaultContent = await response.json();
+      } catch (err) {
+        console.warn('Could not fetch /data/content.json, using bundled fallback:', err);
+        defaultContent = getBundledFallback();
+      }
+
+      // Clean up any legacy unversioned storage
+      try {
+        localStorage.removeItem('portfolio_content');
+      } catch (e) {}
+
+      // Check localStorage for saved edits (fallback mode only)
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        try {
+          activeContent = JSON.parse(saved);
+          // Merge any newly published projects from content.json and clear stale TODOs
+          if (defaultContent && Array.isArray(defaultContent.projects)) {
+            if (!Array.isArray(activeContent.projects)) activeContent.projects = [];
+            const defaultById = new Map(defaultContent.projects.map(p => [(p.id || p.title || '').toLowerCase(), p]));
+            activeContent.projects = activeContent.projects.map(proj => {
+              const def = defaultById.get((proj.id || proj.title || '').toLowerCase());
+              if (!def) return proj;
+              const merged = Object.assign({}, proj);
+              if (!merged.problem || String(merged.problem).includes('TODO:')) merged.problem = def.problem;
+              if (!merged.architecture && def.architecture) merged.architecture = def.architecture;
+              return merged;
+            });
+            const existingIds = new Set(activeContent.projects.map(p => (p.id || p.title || '').toLowerCase()));
+            defaultContent.projects.forEach(proj => {
+              const key = (proj.id || proj.title || '').toLowerCase();
+              if (key && !existingIds.has(key)) {
+                activeContent.projects.push(proj);
+              }
+            });
           }
+          // Upgrade skills if saved localStorage has TODOs or lacks proof links
+          if (defaultContent && Array.isArray(defaultContent.skills)) {
+            const hasTodoOrUnlinked = !Array.isArray(activeContent.skills) || activeContent.skills.some(cat =>
+              (cat.items || []).some(it => String(it.name || '').includes('TODO:') || !it.link)
+            );
+            if (hasTodoOrUnlinked) {
+              activeContent.skills = JSON.parse(JSON.stringify(defaultContent.skills));
+            }
+          }
+          // Upgrade about if saved localStorage lacks career aspirations
+          if (defaultContent && defaultContent.about && activeContent.about && !String(activeContent.about.body || '').includes('internship')) {
+            activeContent.about = JSON.parse(JSON.stringify(defaultContent.about));
+          }
+        } catch (e) {
+          console.error('Failed to parse localStorage content, resetting to default:', e);
+          activeContent = JSON.parse(JSON.stringify(defaultContent));
         }
-        // Upgrade about if saved localStorage lacks career aspirations
-        if (defaultContent && defaultContent.about && activeContent.about && !String(activeContent.about.body || '').includes('internship')) {
-          activeContent.about = JSON.parse(JSON.stringify(defaultContent.about));
-        }
-      } catch (e) {
-        console.error('Failed to parse localStorage content, resetting to default:', e);
+      } else {
         activeContent = JSON.parse(JSON.stringify(defaultContent));
       }
-    } else {
-      activeContent = JSON.parse(JSON.stringify(defaultContent));
     }
 
     // Force migration: replace any 2024 or 2025 with 2026, remove TODO entries
@@ -116,7 +133,9 @@
     renderHome();
     renderAbout();
     renderProjects();
+    renderOpenSource();
     renderSkills();
+    renderEducationAchievements();
     renderJourney();
     renderContact();
     renderFooter();
@@ -325,6 +344,88 @@
     });
 
     container.innerHTML = html;
+  }
+
+  // --- 4b. Render Open Source Contributions ---
+  function renderOpenSource() {
+    const os = activeContent.openSource;
+    if (!os) return;
+
+    const introEl = document.getElementById('open-source-intro');
+    if (introEl && os.intro) {
+      introEl.textContent = os.intro;
+    }
+
+    const allLinkEl = document.getElementById('open-source-all-link');
+    if (allLinkEl && os.allPrsUrl) {
+      allLinkEl.href = os.allPrsUrl;
+    }
+
+    const container = document.getElementById('open-source-container');
+    if (!container || !Array.isArray(os.prs)) return;
+
+    container.innerHTML = os.prs.map(pr => {
+      const repo = pr.repo || 'S-AI-Projects/handson-ml3';
+      const status = pr.status || 'Open';
+      const taskId = pr.taskId || '';
+      const num = pr.number ? `PR #${pr.number}` : '';
+      return `
+        <a href="${escapeHTML(pr.url || '#')}" target="_blank" rel="noopener noreferrer"
+          class="panel contribution-card tilt-card"
+          aria-label="Pull request ${escapeHTML(String(pr.number || ''))}: ${escapeHTML(pr.title || '')} (${escapeHTML(status)}, opens on GitHub)">
+          <div class="web-corner top-right"></div>
+          <div class="web-corner bottom-left"></div>
+          <div class="contribution-meta">
+            <span class="contribution-repo text-mono">${escapeHTML(repo)}</span>
+            <span class="contribution-meta-right">
+              ${taskId ? `<span class="contribution-task-id">${escapeHTML(taskId)}</span>` : ''}
+              <span class="status-indicator contribution-status">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span>${escapeHTML(status)}</span>
+              </span>
+            </span>
+          </div>
+          <h2 class="contribution-title thread-heading">${escapeHTML(pr.title || '')}</h2>
+          <div class="contribution-details">
+            ${pr.modifications ? `<p class="contribution-detail-row"><strong>Modifications:</strong> ${escapeHTML(pr.modifications)}</p>` : ''}
+            ${pr.rationale ? `<p class="contribution-detail-row"><strong>Rationale:</strong> ${escapeHTML(pr.rationale)}</p>` : ''}
+          </div>
+          <div class="contribution-footer">
+            <span class="contribution-number text-mono">${escapeHTML(num)}</span>
+            <span class="tile-arrow" aria-hidden="true">View PR &#x2197;</span>
+          </div>
+        </a>
+      `;
+    }).join('');
+  }
+
+  // --- 4c. Render Education & Achievements ---
+  function renderEducationAchievements() {
+    const edu = activeContent.education;
+    if (edu) {
+      const degEl = document.getElementById('edu-degree-text');
+      if (degEl && edu.degree) degEl.textContent = edu.degree;
+      const instEl = document.getElementById('edu-institution-text');
+      if (instEl && edu.institution) instEl.textContent = edu.institution;
+      const metaEl = document.getElementById('edu-meta-text');
+      if (metaEl && edu.meta) metaEl.textContent = edu.meta;
+      const descEl = document.getElementById('edu-desc-text');
+      if (descEl && edu.description) descEl.textContent = edu.description;
+    }
+
+    const listEl = document.getElementById('achievements-list');
+    if (listEl && Array.isArray(activeContent.achievements)) {
+      listEl.innerHTML = activeContent.achievements.map(ach => `
+        <li class="achievement-item">
+          <div class="achievement-head">
+            <h2 class="achievement-title thread-heading">${escapeHTML(ach.title || '')}</h2>
+            ${ach.badge ? `<span class="tag-status-pill tag-status-done">${escapeHTML(ach.badge)}</span>` : ''}
+          </div>
+          <p class="achievement-desc">${escapeHTML(ach.description || '')}</p>
+          ${ach.verifyUrl ? `<a href="${escapeHTML(ach.verifyUrl)}" target="_blank" rel="noopener noreferrer" class="achievement-verify-link">${escapeHTML(ach.verifyLabel || 'Verify')} &#x2197;</a>` : ''}
+        </li>
+      `).join('');
+    }
   }
 
   // --- 5. Render Journey View ---

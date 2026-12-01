@@ -272,5 +272,133 @@
     "resume": null,
     "availabilityStatus": "Active & Available",
     "availabilityText": "1st-year B.Tech CSE (AI/ML) student open to mentorship, internships, and front-end collaborations."
+  },
+  "education": {
+    "degree": "B.Tech in Computer Science & Engineering (AI/ML)",
+    "institution": "NST-ADYPU (Newton School of Technology — Ajeenkya DY Patil University)",
+    "meta": "1st Year Undergraduate • Started 2026 • Expected Graduation: 2030",
+    "description": "Focusing on computing foundations, artificial intelligence & machine learning, and building clean, accessible front-end web interfaces."
+  },
+  "achievements": [
+    {
+      "title": "Hacktoberfest Winner — NST-ADYPU",
+      "badge": "2026",
+      "description": "Won the Hacktoberfest event organized at NST-ADYPU by designing and building the front-end interface for the AMENDMENT project.",
+      "verifyUrl": "https://github.com/sarveshchawan1000-gif",
+      "verifyLabel": "Verify on GitHub"
+    },
+    {
+      "title": "School Swimming Medalist",
+      "badge": "Athletics",
+      "description": "Represented my school in competitive swimming and won medals across swimming events.",
+      "verifyUrl": "",
+      "verifyLabel": ""
+    }
+  ],
+  "openSource": {
+    "intro": "This page highlights my open source contributions and pull requests to the Hands-On ML 3 (S-AI-Projects/handson-ml3) project.",
+    "allPrsUrl": "https://github.com/S-AI-Projects/handson-ml3/pulls?q=is%3Apr+state%3Aopen+author%3Asarveshchawan1000-gif",
+    "prs": [
+      {
+        "number": 70,
+        "repo": "S-AI-Projects/handson-ml3",
+        "taskId": "R33-T060",
+        "status": "Open",
+        "title": "R33-T060: explicit float32 preprocessing with contamination gate",
+        "modifications": "Added preprocess.py, fixture.py, check.py, and test_preprocess.py in course-labs/r33-t060/ to scale 4×4 uint8 inputs to float32 (4, 4, 1) in [0, 1].",
+        "rationale": "Rejects invalid pixel types/dimensions and enforces train-only fitting to prevent validation/test data leakage.",
+        "url": "https://github.com/S-AI-Projects/handson-ml3/pull/70"
+      },
+      {
+        "number": 69,
+        "repo": "S-AI-Projects/handson-ml3",
+        "taskId": "R33-T059",
+        "status": "Open",
+        "title": "SARVESH DEEPAK CHAVAN — R33-T059: Test an input perturbation: 13 loading and preprocessing data / Compressed TFRecord Files [13_loading_and_preprocessing_data.ipynb]",
+        "modifications": "Added standard-library CPU smoke lab, deterministic shuffle fixture (seed 59), and verification tests for gzip-compressed TFRecord records.",
+        "rationale": "Proves record order perturbation does not alter documented results once records are aligned by record_id.",
+        "url": "https://github.com/S-AI-Projects/handson-ml3/pull/69"
+      },
+      {
+        "number": 68,
+        "repo": "S-AI-Projects/handson-ml3",
+        "taskId": "R33-T058",
+        "status": "Open",
+        "title": "R33-T058: Explain an error case (01 the machine learning landscape / Generating the data and figures)",
+        "modifications": "Added report.py, fixture.py, test_report.py, and expected output report in course-labs/r33-t058/ for a least-squares regression fixture.",
+        "rationale": "Surfaces per-record expected vs. predicted values, error, and reason categories so mispredictions (e.g. r6) are inspectable.",
+        "url": "https://github.com/S-AI-Projects/handson-ml3/pull/68"
+      },
+      {
+        "number": 67,
+        "repo": "S-AI-Projects/handson-ml3",
+        "taskId": "R33-T057",
+        "status": "Open",
+        "title": "R33-T057: Record reproducible configuration (13 loading and preprocessing data / Using the Dataset with Keras)",
+        "modifications": "Added config.py, fixture.py, test_config.py, and work/R33-T057/config.json recording seed, schema version, input shape, feature ordering, and split IDs.",
+        "rationale": "Enables deterministic train/val/test reconstruction and identical reloaded predictions within 1e-9 tolerance.",
+        "url": "https://github.com/S-AI-Projects/handson-ml3/pull/67"
+      },
+      {
+        "number": 66,
+        "repo": "S-AI-Projects/handson-ml3",
+        "taskId": "R33-T056",
+        "status": "Open",
+        "title": "R33-T056: Define a saved-pipeline interface (17 autoencoders gans and diffusion models / Variational Autoencoder)",
+        "modifications": "Added pipeline.py, fixture.py, and test_pipeline.py in course-labs/r33-t056/ with JSON serialization via schema_version, model_type, config, and params.",
+        "rationale": "Guarantees reloaded models validate input shapes and reproduce identical predictions (0.0 max score diff).",
+        "url": "https://github.com/S-AI-Projects/handson-ml3/pull/66"
+      },
+      {
+        "number": 65,
+        "repo": "S-AI-Projects/handson-ml3",
+        "taskId": "R33-T055",
+        "status": "Open",
+        "title": "R33-T055: Compare a minimal baseline (05 support vector machines / Nonlinear SVM Classification)",
+        "modifications": "Added baseline.py, fixture.py, test_baseline.py, and expected output report implementing a majority-class baseline fitted on training labels only.",
+        "rationale": "Establishes a deterministic 0.5 held-out accuracy reference before training a nonlinear SVM.",
+        "url": "https://github.com/S-AI-Projects/handson-ml3/pull/65"
+      },
+      {
+        "number": 64,
+        "repo": "S-AI-Projects/handson-ml3",
+        "taskId": "R33-T054",
+        "status": "Open",
+        "title": "R33-T054: Add a bounded CPU smoke run (12 custom models and training with tensorflow / Scalars)",
+        "modifications": "Added smoke.py, fixture.py, and test_smoke.py running a pure-Python logistic baseline for 20 update steps on 6 synthetic samples with a fixed seed.",
+        "rationale": "Verifies finite loss at every step and bounded CPU execution without heavy framework overhead.",
+        "url": "https://github.com/S-AI-Projects/handson-ml3/pull/64"
+      },
+      {
+        "number": 63,
+        "repo": "S-AI-Projects/handson-ml3",
+        "taskId": "R33-T053",
+        "status": "Open",
+        "title": "R33-T053: Verify evaluation metric (11 training deep neural networks / Leaky ReLU)",
+        "modifications": "Added metrics.py, fixture.py, test_metrics.py, and expected output checks for precision, recall, and MAE.",
+        "rationale": "Validates averaging and zero-denominator edge cases so metric reporting stays reliable during model evaluation.",
+        "url": "https://github.com/S-AI-Projects/handson-ml3/pull/63"
+      },
+      {
+        "number": 62,
+        "repo": "S-AI-Projects/handson-ml3",
+        "taskId": "R33-T052",
+        "status": "Open",
+        "title": "R33-T052: add deterministic split manifest, fixture, tests and checks",
+        "modifications": "Added manifest.py, assign.py, fixture.py, and check.py in course-labs/r33-t052/ for deterministic K-Means cluster assignments.",
+        "rationale": "Locks centroids and point assignments so repeated runs produce identical splits across machines.",
+        "url": "https://github.com/S-AI-Projects/handson-ml3/pull/62"
+      },
+      {
+        "number": 61,
+        "repo": "S-AI-Projects/handson-ml3",
+        "taskId": "R33-T051",
+        "status": "Open",
+        "title": "R33-T051: add schema validator, fixture, tests and checks",
+        "modifications": "Added validator.py, fixture.py, test_validator.py, and check.py validating record_id, text, and label fields.",
+        "rationale": "Reports exact record ID, field, and failure reason instead of silently dropping malformed NLP dataset records.",
+        "url": "https://github.com/S-AI-Projects/handson-ml3/pull/61"
+      }
+    ]
   }
 }

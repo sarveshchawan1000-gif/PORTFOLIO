@@ -292,13 +292,13 @@
       <section id="view-open-source" class="page-view" aria-labelledby="open-source-heading">
         <div class="projects-intro">
           <h1 id="open-source-heading" class="thread-heading">Open Source Contributions</h1>
-          <p class="text-muted">
+          <p id="open-source-intro" class="text-muted">
             This page highlights my open source contributions and pull requests to the
             <strong>Hands-On ML 3</strong> (<code>S-AI-Projects/handson-ml3</code>) project.
           </p>
         </div>
 
-        <div class="contributions-grid" aria-label="Pull requests to S-AI-Projects/handson-ml3">
+        <div id="open-source-container" class="contributions-grid" aria-label="Pull requests to S-AI-Projects/handson-ml3" aria-live="polite">
           <a href="https://github.com/S-AI-Projects/handson-ml3/pull/70" target="_blank" rel="noopener noreferrer"
             class="panel contribution-card tilt-card"
             aria-label="Pull request #70: R33-T060: explicit float32 preprocessing with contamination gate (Open, opens on GitHub)">
@@ -601,7 +601,7 @@
         </div>
 
         <div style="text-align: center; margin: 2rem 0;">
-          <a href="https://github.com/S-AI-Projects/handson-ml3/pulls?q=is%3Apr+state%3Aopen+author%3Asarveshchawan1000-gif"
+          <a id="open-source-all-link" href="https://github.com/S-AI-Projects/handson-ml3/pulls?q=is%3Apr+state%3Aopen+author%3Asarveshchawan1000-gif"
             target="_blank" rel="noopener noreferrer" class="btn btn-primary">View all PRs on GitHub &#x2197;</a>
         </div>
       </section>
@@ -639,12 +639,12 @@
             <div class="web-corner top-right"></div>
             <div class="web-corner bottom-left"></div>
             <span class="label-heading">Education</span>
-            <h2 class="edu-title thread-heading">B.Tech in Computer Science &amp; Engineering (AI/ML)</h2>
-            <p class="edu-institution text-mono">NST-ADYPU (Newton School of Technology &mdash; Ajeenkya DY Patil University)</p>
-            <p class="text-muted edu-meta">
+            <h2 id="edu-degree-text" class="edu-title thread-heading">B.Tech in Computer Science &amp; Engineering (AI/ML)</h2>
+            <p id="edu-institution-text" class="edu-institution text-mono">NST-ADYPU (Newton School of Technology &mdash; Ajeenkya DY Patil University)</p>
+            <p id="edu-meta-text" class="text-muted edu-meta">
               1st Year Undergraduate &bull; Started 2026 &bull; Expected Graduation: 2030
             </p>
-            <p class="edu-desc">
+            <p id="edu-desc-text" class="edu-desc">
               Focusing on computing foundations, artificial intelligence &amp; machine learning, and building clean,
               accessible front-end web interfaces.
             </p>
@@ -655,7 +655,7 @@
             <div class="web-corner top-right"></div>
             <div class="web-corner bottom-left"></div>
             <span class="label-heading">Achievements</span>
-            <ul class="achievements-list">
+            <ul id="achievements-list" class="achievements-list" aria-live="polite">
               <li class="achievement-item">
                 <div class="achievement-head">
                   <h2 class="achievement-title thread-heading">Hacktoberfest Winner &mdash; NST-ADYPU</h2>
